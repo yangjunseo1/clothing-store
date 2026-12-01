@@ -1,71 +1,38 @@
 /* =====================================================================
    레드셀비지 쇼핑몰 — 기능 (script.js)
-   ① 데이터: 맨 위 배열 (다음 주 DB 표로 옮길 부분)
-   ② 저장소: 회원 · 주문 · 재고 · 장바구니를 브라우저(localStorage)에 저장
-   ③ 화면 기능: 슬라이드 · 목록 · 검색 · 상세 · 장바구니 · 회원 · 체험 결제 · 마이페이지
+   상품 · 회원 · 주문은 Supabase 표에서 읽고 씁니다. 연결은 db.js 의 db.
+     상품   → shop_products        (읽기만)
+     회원   → auth.users + shop_profiles (grade · points · role 은 읽기만)
+     주문   → shop_orders + shop_order_items
+     장바구니 → 브라우저에만 둡니다 (주문 전까지는 DB 에 남길 필요가 없어서)
    ===================================================================== */
 
-/* =====================================================================
-   ① 데이터 — 다음 주에 Supabase 표로 옮깁니다
-   CATEGORIES → shop_products.category  /  PRODUCTS → shop_products
-   GRADES → shop_profiles.grade
-   ===================================================================== */
-const CATEGORIES = [
-  { id: "jeans",  name: "청바지", img: "https://images.unsplash.com/photo-1565084888279-aca607ecce0c?auto=format&fit=crop&w=900&q=80" },
-  { id: "hoodie", name: "후드티", img: "https://images.unsplash.com/photo-1564557287817-3785e38ec1f5?auto=format&fit=crop&w=900&q=80" },
-  { id: "shirt",  name: "셔츠",   img: "https://images.unsplash.com/photo-1642764873649-5c228ce3fe74?auto=format&fit=crop&w=900&q=80" },
-  { id: "outer",  name: "아우터", img: "https://images.unsplash.com/photo-1555583743-991174c11425?auto=format&fit=crop&w=900&q=80" }
-];
-
-// 상품 사진: Unsplash (무료 사용 가능한 Unsplash License 사진)
-const PRODUCTS = [
-  { id: 1,  name: "셀비지 스트레이트 진", category: "jeans",  color: "인디고",       price: 89000,  stock: 20, img: "https://images.unsplash.com/photo-1714143136372-ddaf8b606da7?auto=format&fit=crop&w=900&q=80", tag: "베스트", sizes: ["28", "30", "32", "34", "36"], desc: "14oz 셀비지 데님. 허리부터 발목까지 곧게 떨어지는 기본 스트레이트 핏입니다." },
-  { id: 2,  name: "와이드 데님 팬츠",     category: "jeans",  color: "미디엄 블루",  price: 79000,  stock: 14, img: "https://images.unsplash.com/photo-1624378440847-4a64ee1a889d?auto=format&fit=crop&w=900&q=80", tag: "",      sizes: ["26", "28", "30", "32", "34"], desc: "밑위가 넉넉하고 통이 넓은 와이드 핏. 스톤워시로 처음부터 부드럽게 입을 수 있어요." },
-  { id: 3,  name: "빈티지 워싱 진",       category: "jeans",  color: "라이트 블루",  price: 75000,  stock: 3,  img: "https://images.unsplash.com/photo-1714143136367-7bb68f3f0669?auto=format&fit=crop&w=900&q=80", tag: "",      sizes: ["28", "30", "32", "34"],       desc: "여러 번 빤 것처럼 자연스럽게 색을 뺀 빈티지 워싱. 뒷주머니 스티치가 포인트입니다." },
-  { id: 4,  name: "헤비 기모 후드",       category: "hoodie", color: "멜란지 그레이", price: 69000,  stock: 25, img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=80", tag: "베스트", sizes: ["S", "M", "L", "XL"],          desc: "420g 기모 원단과 2중 립 소매. 세탁해도 형태가 잘 유지됩니다." },
-  { id: 5,  name: "오버핏 후드",          category: "hoodie", color: "화이트",       price: 69000,  stock: 12, img: "https://images.unsplash.com/photo-1601063476271-a159c71ab0b3?auto=format&fit=crop&w=900&q=80", tag: "신상품", sizes: ["S", "M", "L", "XL"],          desc: "어깨선이 내려간 오버핏 화이트 후드. 청바지 어떤 색과도 잘 어울려요." },
-  { id: 6,  name: "후드 집업",            category: "hoodie", color: "블랙",         price: 79000,  stock: 8,  img: "https://images.unsplash.com/photo-1579572331145-5e53b299c64e?auto=format&fit=crop&w=900&q=80", tag: "",      sizes: ["S", "M", "L", "XL"],          desc: "금속 투웨이 지퍼를 단 블랙 집업. 셔츠 위에 걸치기 좋습니다." },
-  { id: 7,  name: "릴랙스 후드",          category: "hoodie", color: "브라운",       price: 65000,  stock: 0,  img: "https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?auto=format&fit=crop&w=900&q=80", tag: "",      sizes: ["M", "L", "XL"],               desc: "따뜻한 브라운 컬러의 릴랙스 핏 후드. 한 사이즈 작게 골라도 넉넉합니다." },
-  { id: 8,  name: "옥스퍼드 셔츠",        category: "shirt",  color: "블루",         price: 49000,  stock: 18, img: "https://images.unsplash.com/photo-1602810316693-3667c854239a?auto=format&fit=crop&w=900&q=80", tag: "베스트", sizes: ["S", "M", "L", "XL"],          desc: "도톰한 옥스퍼드 원단의 기본 셔츠. 청바지와 입으면 가장 깔끔한 조합입니다." },
-  { id: 9,  name: "옥스퍼드 셔츠",        category: "shirt",  color: "화이트",       price: 49000,  stock: 15, img: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=900&q=80", tag: "",      sizes: ["S", "M", "L", "XL"],          desc: "블루와 같은 원단의 화이트. 발표 날에도, 주말에도 손이 가는 셔츠입니다." },
-  { id: 10, name: "플란넬 체크 셔츠",     category: "shirt",  color: "브라운 체크",  price: 59000,  stock: 9,  img: "https://images.unsplash.com/photo-1517384444713-ec340d75746d?auto=format&fit=crop&w=900&q=80", tag: "신상품", sizes: ["S", "M", "L", "XL"],          desc: "양면 기모 플란넬 원단. 후드티 위에 겹쳐 입거나 재킷처럼 걸쳐도 좋아요." },
-  { id: 11, name: "데님 트러커 재킷",     category: "outer",  color: "라이트워시",   price: 129000, stock: 6,  img: "https://images.unsplash.com/photo-1543076447-215ad9ba6923?auto=format&fit=crop&w=900&q=80", tag: "베스트", sizes: ["S", "M", "L", "XL"],          desc: "가볍게 워싱한 클래식 트러커 재킷. 후드티 위에 레이어드하기 좋습니다." },
-  { id: 12, name: "데님 셔츠 재킷",       category: "outer",  color: "인디고",       price: 119000, stock: 4,  img: "https://images.unsplash.com/photo-1611312449408-fcece27cdbb7?auto=format&fit=crop&w=900&q=80", tag: "",      sizes: ["M", "L", "XL"],               desc: "셔츠처럼 가볍게 입는 인디고 데님 재킷. 입을수록 색이 자연스럽게 빠집니다." }
-];
-
-const GRADES = [
-  { id: 1, code: "GREEN",  name: "그린", minTotal: 0,       rate: 1, color: "#1E5B45", perks: ["가입 즉시 3,000P", "결제 금액 1% 적립"] },
-  { id: 2, code: "SILVER", name: "실버", minTotal: 200000,  rate: 3, color: "#7C8580", perks: ["결제 금액 3% 적립", "생일 쿠폰 5,000P"] },
-  { id: 3, code: "GOLD",   name: "골드", minTotal: 500000,  rate: 5, color: "#B88A1E", perks: ["결제 금액 5% 적립", "무료 밑단 수선"] },
-  { id: 4, code: "RED",    name: "레드", minTotal: 1000000, rate: 7, color: "#B8282E", perks: ["결제 금액 7% 적립", "신상품 먼저 구매"] }
-];
-
-const SIGNUP_POINT = 3000;   // 가입 포인트
-const MIN_USE_POINT = 1000;  // 이 포인트부터 사용 가능
-const FREE_SHIPPING = 50000; // 이 금액 이상 무료배송
-const SHIPPING_FEE = 3000;
-const SLIDE_SECONDS = 6;     // 첫 화면 사진이 바뀌는 간격
-
-/* =====================================================================
-   ② 저장소 — 지금은 브라우저(localStorage)에 둡니다
-   rs_members → shop_profiles   /   rs_orders → shop_orders · shop_order_items
-   rs_stock   → shop_products.stock   /   rs_cart 는 브라우저에만 둡니다
-   ===================================================================== */
-const store = {
-  get(key, fallback) { try { const v = localStorage.getItem("rs_" + key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; } },
-  set(key, value) { try { localStorage.setItem("rs_" + key, JSON.stringify(value)); } catch (e) {} }
+/* ---------- 화면에서만 쓰는 고정 값 (상품 데이터는 표에 있습니다) ---------- */
+// 분류 메뉴 순서와 분류 사진 (분류 이름은 shop_products.category 값과 같아야 합니다)
+const CATEGORY_INFO = {
+  "청바지": "https://images.unsplash.com/photo-1565084888279-aca607ecce0c?auto=format&fit=crop&w=900&q=80",
+  "후드티": "https://images.unsplash.com/photo-1564557287817-3785e38ec1f5?auto=format&fit=crop&w=900&q=80",
+  "셔츠":   "https://images.unsplash.com/photo-1642764873649-5c228ce3fe74?auto=format&fit=crop&w=900&q=80",
+  "아우터": "https://images.unsplash.com/photo-1555583743-991174c11425?auto=format&fit=crop&w=900&q=80"
 };
-let members = store.get("members", {});   // { 이메일: 회원 한 명 }
-let orders = store.get("orders", []);     // [ 주문 한 건 ]
-let stock = store.get("stock", null);     // { 상품 id: 남은 수량 }
-let session = store.get("session", null); // 로그인한 회원의 이메일
-let cart = store.get("cart", []);         // [ { id, size, qty } ]
-if (!stock) { stock = Object.fromEntries(PRODUCTS.map(p => [p.id, p.stock])); store.set("stock", stock); }
-PRODUCTS.forEach(p => { if (stock[p.id] === undefined) stock[p.id] = p.stock; });
+// 분류별 사이즈 (화면에서 고르기만 하고 표에는 저장하지 않습니다)
+const SIZES = { "청바지": ["28", "30", "32", "34", "36"], default: ["S", "M", "L", "XL"] };
 
-const me = () => (session && members[session]) || null;
-const saveMembers = () => store.set("members", members);
-const saveCart = () => { store.set("cart", cart); renderCart(); };
+// 회원 등급: code 는 shop_profiles.grade 에 들어 있는 값
+const GRADES = [
+  { code: "WELCOME", name: "그린", minTotal: 0,       rate: 1, color: "#1E5B45", perks: ["가입 즉시 3,000P", "결제 금액 1% 적립"] },
+  { code: "SILVER",  name: "실버", minTotal: 200000,  rate: 3, color: "#7C8580", perks: ["결제 금액 3% 적립", "생일 쿠폰 5,000P"] },
+  { code: "GOLD",    name: "골드", minTotal: 500000,  rate: 5, color: "#B88A1E", perks: ["결제 금액 5% 적립", "무료 밑단 수선"] },
+  { code: "VIP",     name: "레드", minTotal: 1000000, rate: 7, color: "#B8282E", perks: ["결제 금액 7% 적립", "신상품 먼저 구매"] }
+];
+const SLIDE_SECONDS = 6;
+
+/* ---------- 상태 ---------- */
+let PRODUCTS = [];   // shop_products 에서 읽어 온 상품
+let me = null;       // 로그인한 회원의 shop_profiles 한 줄 (없으면 null)
+let cart = [];       // [ { id: 표의 상품 id, size, qty } ]
+try { cart = JSON.parse(localStorage.getItem("rs_cart")) || []; } catch (e) { cart = []; }
+const saveCart = () => { try { localStorage.setItem("rs_cart", JSON.stringify(cart)); } catch (e) {} renderCart(); };
 
 /* ---------- 공통 함수 ---------- */
 const $ = sel => document.querySelector(sel);
@@ -74,22 +41,26 @@ const won = n => (n || 0).toLocaleString("ko-KR") + "원";
 const pts = n => (n || 0).toLocaleString("ko-KR") + "P";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const findProduct = id => PRODUCTS.find(p => p.id === id);
-const stockOf = id => stock[id] ?? 0;
-const catName = id => (CATEGORIES.find(c => c.id === id) || {}).name || "";
-const gradeOf = total => [...GRADES].reverse().find(g => total >= g.minTotal);
-const nextGrade = total => GRADES.find(g => g.minTotal > total);
-const myGrade = () => (me() ? gradeOf(me().totalSpent) : GRADES[0]);
-const today = () => new Date().toLocaleDateString("ko-KR");
+const categories = () => [...new Set(PRODUCTS.map(p => p.category))];
+const sizesOf = p => SIZES[p.category] || SIZES.default;
+const gradeByCode = code => GRADES.find(g => g.code === code) || GRADES[0];
+const myGrade = () => (me ? gradeByCode(me.grade) : GRADES[0]);
 const qtyInCart = id => cart.filter(c => c.id === id).reduce((s, c) => s + c.qty, 0);
+const dateOf = d => new Date(d).toLocaleDateString("ko-KR");
 
-async function hash(text) { // 연습용 비밀번호 암호화 (실제 서비스는 서버에서 처리)
-  if (window.crypto && crypto.subtle) {
-    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-    return [...new Uint8Array(buf)].map(x => x.toString(16).padStart(2, "0")).join("");
-  }
-  return btoa(unescape(encodeURIComponent(text)));
+// Supabase 오류를 알아듣기 쉬운 말로
+function errorText(error) {
+  const m = (error && (error.message || String(error))) || "";
+  if (/Invalid login credentials/i.test(m)) return "이메일 또는 비밀번호가 맞지 않아요.";
+  if (/already registered|already been registered/i.test(m)) return "이미 가입된 이메일이에요. 로그인 탭을 이용해 주세요.";
+  if (/Email not confirmed/i.test(m)) return "이메일 확인이 켜져 있어요. Supabase 에서 Confirm email 을 꺼 주세요.";
+  if (/Password should be at least/i.test(m)) return "비밀번호는 6자 이상이어야 해요.";
+  if (/rate limit/i.test(m)) return "요청이 많아요. 잠시 후 다시 시도해 주세요.";
+  if (/Failed to fetch|NetworkError/i.test(m)) return "인터넷 연결을 확인해 주세요.";
+  return m || "알 수 없는 오류가 생겼어요.";
 }
-/* 사진이 안 열릴 때: 더 간단한 주소로 한 번 더 시도하고, 그래도 안 되면 상품 이름 상자를 보여 줍니다 */
+
+/* 사진이 안 열릴 때: 더 간단한 주소로 한 번 더 → 그래도 안 되면 상품 이름 상자 */
 function imgFail(img) {
   if (!img.dataset.retry && img.src.includes("images.unsplash.com")) {
     img.dataset.retry = "1";
@@ -124,22 +95,64 @@ document.addEventListener("click", e => {
 document.addEventListener("keydown", e => { if (e.key === "Escape" && openLayer) closeAll(); });
 
 /* =====================================================================
-   ③ 화면 기능
+   DB 읽기
+   ===================================================================== */
+// 상품: SELECT * FROM shop_products WHERE is_active = true ORDER BY id
+async function loadProducts() {
+  const { data, error } = await db.from("shop_products").select("*").eq("is_active", true).order("id");
+  if (error) {
+    console.error("상품 읽기 실패:", error.message);
+    $("#grid").innerHTML = `<p class="empty empty-grid">상품을 불러오지 못했어요. (${esc(errorText(error))})</p>`;
+    PRODUCTS = [];
+    return;
+  }
+  PRODUCTS = data.map(r => ({
+    id: r.id,
+    name: r.name,
+    category: r.category,
+    price: r.price,
+    stock: r.stock ?? 0,
+    img: r.image_url || "",
+    desc: r.description || ""
+  }));
+  cart = cart.filter(c => findProduct(c.id)); // 표에 없는 상품은 장바구니에서 정리
+}
+
+// 내 정보: SELECT * FROM shop_profiles WHERE id = 내 id
+async function loadMe() {
+  const { data: { session } } = await db.auth.getSession();
+  if (!session) { me = null; return; }
+  const { data, error } = await db.from("shop_profiles").select("*").eq("id", session.user.id).single();
+  if (error) console.error("회원 정보 읽기 실패:", error.message);
+  me = error ? null : data;
+}
+
+/* =====================================================================
+   화면 기능
    ===================================================================== */
 
-/* ---------- 머리말 ---------- */
+/* ---------- 머리말 : 로그인 중이면 「이름 님 · 로그아웃」 ---------- */
 function renderHeader() {
-  const u = me();
-  $("#accountBtn").textContent = u ? "마이페이지" : "로그인";
-  if (u) {
-    const g = gradeOf(u.totalSpent);
-    $("#who").innerHTML = `<b>${esc(u.name)}</b>님 <span class="tier-chip" style="background:${g.color}">${g.name}</span><br>${pts(u.points)}`;
-  } else $("#who").innerHTML = "";
+  $("#menu").innerHTML = categories().map(c => `<li><a href="#shop" data-jump="${esc(c)}">${esc(c)}</a></li>`).join("") + `<li><a href="#membership">멤버십</a></li>`;
+  if (me) {
+    const g = myGrade();
+    $("#who").innerHTML = `<b>${esc(me.name)}</b> 님 <span class="tier-chip" style="background:${g.color}">${g.name}</span><br>${pts(me.points)}`;
+    $("#accountBtn").textContent = "마이페이지";
+    $("#logoutBtn").hidden = false;
+  } else {
+    $("#who").innerHTML = "";
+    $("#accountBtn").textContent = "로그인";
+    $("#logoutBtn").hidden = true;
+  }
 }
-$("#menu").innerHTML = CATEGORIES.map(c => `<li><a href="#shop" data-jump="${c.id}">${c.name}</a></li>`).join("") + `<li><a href="#membership">멤버십</a></li>`;
-$("#accountBtn").onclick = () => (me() ? openMy() : openAuth("login"));
+$("#accountBtn").onclick = () => (me ? openMy() : openAuth("login"));
+$("#logoutBtn").onclick = logout;
+async function logout() {
+  await db.auth.signOut();
+  me = null; closeAll(true); renderAll(); toast("로그아웃했어요.");
+}
 
-/* ---------- 첫 화면 슬라이드 ---------- */
+/* ---------- 첫 화면 슬라이드 (6초마다) ---------- */
 const slidesEl = $("#slides"), N = slidesEl.children.length;
 let cur = 0, timer = null;
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -173,15 +186,16 @@ hero.addEventListener("touchend", e => {
 });
 go(0); startSlides();
 
-/* ---------- 분류 · 검색 · 정렬 ---------- */
+/* ---------- 분류 · 검색 · 정렬 (표에서 읽은 상품으로) ---------- */
 let filter = "all", keyword = "", sortBy = "rec";
 function renderCats() {
-  $("#cats").innerHTML = CATEGORIES.map(c => {
-    return `<button class="cat" data-jump="${c.id}"><img src="${c.img}" alt="" loading="lazy"><span>${c.name}<small>${PRODUCTS.filter(p => p.category === c.id).length}</small></span></button>`;
+  $("#cats").innerHTML = categories().map(c => {
+    const img = CATEGORY_INFO[c] || (PRODUCTS.find(p => p.category === c) || {}).img || "";
+    return `<button class="cat" data-jump="${esc(c)}"><img src="${img}" alt="${esc(c)}" loading="lazy"><span>${esc(c)}<small>${PRODUCTS.filter(p => p.category === c).length}</small></span></button>`;
   }).join("");
-  $("#filters").innerHTML = [{ id: "all", name: "전체" }, ...CATEGORIES].map(c => {
-    const n = c.id === "all" ? PRODUCTS.length : PRODUCTS.filter(p => p.category === c.id).length;
-    return `<button data-cat="${c.id}" aria-pressed="${c.id === filter}">${c.name}<span class="n">${n}</span></button>`;
+  $("#filters").innerHTML = ["all", ...categories()].map(c => {
+    const n = c === "all" ? PRODUCTS.length : PRODUCTS.filter(p => p.category === c).length;
+    return `<button data-cat="${esc(c)}" aria-pressed="${c === filter}">${c === "all" ? "전체" : esc(c)}<span class="n">${n}</span></button>`;
   }).join("");
 }
 function setFilter(c) { filter = c; keyword = ""; $("#q").value = ""; renderCats(); renderGrid(); }
@@ -199,51 +213,47 @@ document.addEventListener("click", e => {
 
 /* ---------- 상품 목록 ---------- */
 function tagHtml(p) {
-  const left = stockOf(p.id);
-  if (left === 0) return `<span class="tag k">품절</span>`;
-  if (left <= 5) return `<span class="tag y">${left}개 남음</span>`;
-  if (p.tag) return `<span class="tag ${p.tag === "신상품" ? "g" : ""}">${p.tag}</span>`;
+  if (p.stock === 0) return `<span class="tag k">품절</span>`;
+  if (p.stock <= 5) return `<span class="tag y">${p.stock}개 남음</span>`;
   return "";
 }
 function renderGrid() {
+  if (!PRODUCTS.length) return;
   const g = myGrade(), k = keyword.toLowerCase();
   const list = PRODUCTS.filter(p => (filter === "all" || p.category === filter) &&
-    (!k || p.name.toLowerCase().includes(k) || p.color.toLowerCase().includes(k) || catName(p.category).includes(k)));
+    (!k || p.name.toLowerCase().includes(k) || p.category.includes(k)));
   if (sortBy === "low") list.sort((a, b) => a.price - b.price);
   if (sortBy === "high") list.sort((a, b) => b.price - a.price);
-  if (sortBy === "new") list.sort((a, b) => (b.tag === "신상품") - (a.tag === "신상품") || b.id - a.id);
-  if (sortBy === "rec") list.sort((a, b) => (stockOf(b.id) > 0) - (stockOf(a.id) > 0) || (b.tag === "베스트") - (a.tag === "베스트"));
-  $("#result").textContent = keyword ? `'${keyword}' 검색 결과 ${list.length}개` : `${filter === "all" ? "전체" : catName(filter)} ${list.length}개`;
-  $("#grid").innerHTML = list.length ? list.map(p => {
-    const left = stockOf(p.id);
-    return `
-    <button class="card${left === 0 ? " soldout" : ""}" data-id="${p.id}" aria-label="${esc(p.name)} ${esc(p.color)} 상세 보기">
-      <div class="ph"><img src="${p.img}" alt="${esc(p.color)} ${esc(p.name)}" loading="lazy">${tagHtml(p)}</div>
-      <h3>${esc(p.name)}</h3><div class="meta">${catName(p.category)} · ${esc(p.color)}</div>
+  if (sortBy === "new") list.sort((a, b) => b.id - a.id);
+  if (sortBy === "rec") list.sort((a, b) => (b.stock > 0) - (a.stock > 0) || a.id - b.id);
+  $("#result").textContent = keyword ? `'${keyword}' 검색 결과 ${list.length}개` : `${filter === "all" ? "전체" : filter} ${list.length}개`;
+  $("#grid").innerHTML = list.length ? list.map(p => `
+    <button class="card${p.stock === 0 ? " soldout" : ""}" data-id="${p.id}" aria-label="${esc(p.name)} 상세 보기">
+      <div class="ph"><img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">${tagHtml(p)}</div>
+      <h3>${esc(p.name)}</h3><div class="meta">${esc(p.category)}</div>
       <div class="price">${won(p.price)}</div>
-      <div class="stock ${left <= 5 ? "low" : ""}">${left === 0 ? "품절" : `재고 ${left}개`}</div>
-      <div class="pt">${pts(Math.floor(p.price * g.rate / 100))} 적립${me() ? "" : " (그린 기준)"}</div>
-    </button>`;
-  }).join("") : `<p class="empty empty-grid">찾는 상품이 없어요. 다른 이름으로 검색해 보세요.</p>`;
+      <div class="stock ${p.stock <= 5 ? "low" : ""}">${p.stock === 0 ? "품절" : `재고 ${p.stock}개`}</div>
+      <div class="pt">${pts(Math.floor(p.price * g.rate / 100))} 적립${me ? "" : " (그린 기준)"}</div>
+    </button>`).join("") : `<p class="empty empty-grid">찾는 상품이 없어요. 다른 이름으로 검색해 보세요.</p>`;
 }
 $("#grid").addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openProduct(+c.dataset.id); });
 
 /* ---------- 상품 상세 ---------- */
 function openProduct(id) {
-  const p = findProduct(id), left = stockOf(id), out = left === 0;
+  const p = findProduct(id), out = p.stock === 0;
   let size = null, qty = 1;
-  const room = () => stockOf(id) - qtyInCart(id);
+  const room = () => p.stock - qtyInCart(id);
   $("#pdBody").innerHTML = `
-    <img src="${p.img}" alt="${esc(p.color)} ${esc(p.name)}">
+    <img src="${esc(p.img)}" alt="${esc(p.name)}">
     <div class="inner">
-      <span class="hint">${catName(p.category)} · ${esc(p.color)}</span>
+      <span class="hint">${esc(p.category)}</span>
       <h2 id="pdName">${esc(p.name)}</h2>
       <div class="price">${won(p.price)}</div>
-      <div class="pt" style="color:var(--green);font-weight:500">구매 시 ${pts(Math.floor(p.price * myGrade().rate / 100))} 적립</div>
-      <p class="desc">${esc(p.desc)}</p>
-      <p class="stock-line ${left <= 5 ? "low" : ""}">${out ? "품절된 상품이에요" : `재고 ${left}개`}${qtyInCart(id) ? ` · 장바구니에 ${qtyInCart(id)}개` : ""}</p>
+      <div class="pt" style="color:var(--green);font-weight:500">구매 시 ${pts(Math.floor(p.price * myGrade().rate / 100))} 적립 예정</div>
+      ${p.desc ? `<p class="desc">${esc(p.desc)}</p>` : ""}
+      <p class="stock-line ${p.stock <= 5 ? "low" : ""}">${out ? "품절된 상품이에요" : `재고 ${p.stock}개`}${qtyInCart(id) ? ` · 장바구니에 ${qtyInCart(id)}개` : ""}</p>
       <b style="font-size:14px">사이즈</b>
-      <div class="sizes" id="pdSizes">${p.sizes.map(s => `<button aria-pressed="false" data-s="${s}" ${out ? "disabled" : ""}>${s}</button>`).join("")}</div>
+      <div class="sizes" id="pdSizes">${sizesOf(p).map(s => `<button aria-pressed="false" data-s="${s}" ${out ? "disabled" : ""}>${s}</button>`).join("")}</div>
       <b style="font-size:14px">수량</b>
       <div><div class="qty"><button id="qm" aria-label="수량 줄이기" ${out ? "disabled" : ""}>−</button><span id="qv">1</span><button id="qp" aria-label="수량 늘리기" ${out ? "disabled" : ""}>+</button></div></div>
       <p class="err" id="pdErr"></p>
@@ -256,14 +266,14 @@ function openProduct(id) {
   };
   $("#qm").onclick = () => { qty = Math.max(1, qty - 1); $("#qv").textContent = qty; };
   $("#qp").onclick = () => {
-    if (qty >= room()) { $("#pdErr").textContent = `재고가 ${left}개라 더 담을 수 없어요.`; return; }
+    if (qty >= room()) { $("#pdErr").textContent = `재고가 ${p.stock}개라 더 담을 수 없어요.`; return; }
     qty++; $("#qv").textContent = qty;
   };
   const add = () => {
     if (!size) { $("#pdErr").textContent = "사이즈를 선택해 주세요."; return false; }
     if (qty > room()) { $("#pdErr").textContent = room() > 0 ? `${room()}개까지 더 담을 수 있어요.` : "이미 재고만큼 담았어요."; return false; }
     const item = cart.find(c => c.id === id && c.size === size);
-    item ? (item.qty += qty) : cart.push({ id, size, qty });
+    item ? (item.qty += qty) : cart.push({ id, size, qty });   // 장바구니에는 표의 id 를 담습니다
     saveCart(); return true;
   };
   $("#addCart").onclick = () => { if (add()) { closeAll(); toast("장바구니에 담았어요."); } };
@@ -272,46 +282,43 @@ function openProduct(id) {
 }
 
 /* ---------- 장바구니 (수량 바꾸기 · 삭제 · 합계) ---------- */
-const subtotal = () => cart.reduce((s, c) => s + findProduct(c.id).price * c.qty, 0);
-const shippingOf = sub => (sub === 0 || sub >= FREE_SHIPPING ? 0 : SHIPPING_FEE);
+const subtotal = () => cart.reduce((s, c) => s + (findProduct(c.id)?.price || 0) * c.qty, 0);
 function renderCart() {
-  cart = cart.filter(c => findProduct(c.id));
   const n = cart.reduce((s, c) => s + c.qty, 0);
   $("#cartCount").hidden = !n; $("#cartCount").textContent = n;
-  if (!cart.length) {
+  const lines = cart.filter(c => findProduct(c.id));
+  if (!lines.length) {
     $("#cartBody").innerHTML = `<div class="empty"><p>장바구니가 비어 있어요.</p><button class="btn green" data-jump="all">상품 보러 가기</button></div>`;
     $("#cartFoot").innerHTML = ""; return;
   }
   $("#cartBody").innerHTML = cart.map((c, i) => {
-    const p = findProduct(c.id);
+    const p = findProduct(c.id); if (!p) return "";
     return `
-    <div class="line-item"><img src="${p.img}" alt="">
-      <div><h4>${esc(p.name)}</h4><div class="opt">${esc(p.color)} / ${c.size} · 재고 ${stockOf(c.id)}개</div>
+    <div class="line-item"><img src="${esc(p.img)}" alt="${esc(p.name)}">
+      <div><h4>${esc(p.name)}</h4><div class="opt">사이즈 ${c.size} · 재고 ${p.stock}개</div>
         <div class="qty"><button data-q="-1" data-i="${i}" aria-label="수량 줄이기">−</button><span>${c.qty}</span><button data-q="1" data-i="${i}" aria-label="수량 늘리기">+</button></div></div>
       <div style="text-align:right"><b>${won(p.price * c.qty)}</b><br><button class="rm" data-rm="${i}">삭제</button></div>
     </div>`;
   }).join("");
-  const sub = subtotal(), ship = shippingOf(sub);
   $("#cartFoot").innerHTML = `
-    <div class="sum-row"><span>상품 금액</span><span>${won(sub)}</span></div>
-    <div class="sum-row"><span>배송비</span><span>${ship ? won(ship) : "무료"}</span></div>
-    ${ship ? `<p class="hint" style="margin:2px 0">${won(FREE_SHIPPING - sub)} 더 담으면 무료배송</p>` : ""}
-    <div class="sum-row total"><span>합계</span><span>${won(sub + ship)}</span></div>
+    <div class="sum-row"><span>상품 금액</span><span>${won(subtotal())}</span></div>
+    <div class="sum-row"><span>배송비</span><span>무료</span></div>
+    <div class="sum-row total"><span>합계</span><span>${won(subtotal())}</span></div>
     <button class="btn block" id="toCheckout" style="margin-top:14px">주문하기</button>`;
   $("#toCheckout").onclick = startCheckout;
 }
 $("#cartBody").addEventListener("click", e => {
   const q = e.target.closest("[data-q]"), r = e.target.closest("[data-rm]");
   if (q) {
-    const c = cart[q.dataset.i];
-    if (+q.dataset.q > 0 && qtyInCart(c.id) >= stockOf(c.id)) { toast(`재고가 ${stockOf(c.id)}개라 더 담을 수 없어요.`); return; }
+    const c = cart[q.dataset.i], p = findProduct(c.id);
+    if (+q.dataset.q > 0 && qtyInCart(c.id) >= p.stock) { toast(`재고가 ${p.stock}개라 더 담을 수 없어요.`); return; }
     c.qty = Math.max(1, c.qty + +q.dataset.q); saveCart();
   }
   if (r) { cart.splice(r.dataset.rm, 1); saveCart(); }
 });
 $("#cartBtn").onclick = () => { renderCart(); open($("#cart")); };
 
-/* ---------- 회원가입 · 로그인 ---------- */
+/* ---------- 회원가입 · 로그인 (Supabase Auth) ---------- */
 let afterLogin = null;
 function openAuth(tab) { switchTab(tab); open($("#authModal")); }
 function switchTab(tab) {
@@ -320,151 +327,143 @@ function switchTab(tab) {
   $("#loginErr").textContent = ""; $("#signupErr").textContent = "";
 }
 $(".tabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) switchTab(b.dataset.tab); });
-function loggedIn(msg) {
-  closeAll(true); renderAll(); toast(msg);
+async function loggedIn(msg) {
+  await loadMe();
+  closeAll(true); renderAll(); toast(msg());
   if (afterLogin) { const fn = afterLogin; afterLogin = null; fn(); }
 }
+// 회원가입: 계정은 auth.users 에, 이름 · 연락처는 options.data 로 보내면 DB 가 shop_profiles 에 넣습니다
 $("#signupForm").onsubmit = async e => {
   e.preventDefault();
-  const f = e.target, err = $("#signupErr");
+  const f = e.target, err = $("#signupErr"), btn = f.querySelector("button.btn");
   const name = f.name.value.trim(), email = f.email.value.trim().toLowerCase(), phone = f.phone.value.trim();
   if (!name) return (err.textContent = "이름을 입력해 주세요.");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return (err.textContent = "이메일 형식을 확인해 주세요.");
-  if (members[email]) return (err.textContent = "이미 가입된 이메일이에요. 로그인 탭을 이용해 주세요.");
-  if (f.pw.value.length < 8) return (err.textContent = "비밀번호는 8자 이상이어야 해요.");
+  if (f.pw.value.length < 6) return (err.textContent = "비밀번호는 6자 이상이어야 해요.");
   if (f.pw.value !== f.pw2.value) return (err.textContent = "비밀번호 확인이 일치하지 않아요.");
   if (!/^01[0-9]-?\d{3,4}-?\d{4}$/.test(phone)) return (err.textContent = "휴대폰 번호를 확인해 주세요.");
   if (!f.agree.checked) return (err.textContent = "필수 약관에 동의해 주세요.");
-  members[email] = {
-    name, email, phone, pw: await hash(f.pw.value), mkt: f.mkt.checked,
-    points: SIGNUP_POINT, totalSpent: 0, joinedAt: today(),
-    history: [{ date: today(), text: "회원가입 축하 포인트", amount: SIGNUP_POINT }]
-  };
-  saveMembers(); session = email; store.set("session", session); f.reset();
-  loggedIn(`${name}님, 가입을 환영해요! ${pts(SIGNUP_POINT)}가 적립됐어요.`);
+  btn.disabled = true; btn.textContent = "가입하는 중…";
+  const { data, error } = await db.auth.signUp({ email, password: f.pw.value, options: { data: { name, phone } } });
+  btn.disabled = false; btn.textContent = "가입하고 3,000P 받기";
+  if (error) return (err.textContent = errorText(error));
+  if (!data.session) return (err.textContent = "가입은 됐지만 로그인이 안 됐어요. Supabase 에서 Confirm email 을 꺼 주세요.");
+  f.reset();
+  loggedIn(() => `${me ? me.name : name}님, 가입을 환영해요! ${pts(me ? me.points : 3000)}가 적립됐어요.`);
 };
 $("#loginForm").onsubmit = async e => {
   e.preventDefault();
-  const f = e.target, email = f.email.value.trim().toLowerCase(), u = members[email];
-  if (!u || u.pw !== (await hash(f.pw.value))) return ($("#loginErr").textContent = "이메일 또는 비밀번호가 맞지 않아요.");
-  session = email; store.set("session", session); f.reset();
-  loggedIn(`${u.name}님, 다시 오셨네요.`);
+  const f = e.target, btn = f.querySelector("button");
+  btn.disabled = true;
+  const { error } = await db.auth.signInWithPassword({ email: f.email.value.trim().toLowerCase(), password: f.pw.value });
+  btn.disabled = false;
+  if (error) return ($("#loginErr").textContent = errorText(error));
+  f.reset();
+  loggedIn(() => `${me ? me.name : ""}님, 다시 오셨네요.`);
 };
 
-/* ---------- 마이페이지 ---------- */
-function openMy() {
-  const u = me(), g = gradeOf(u.totalSpent), ng = nextGrade(u.totalSpent);
-  const pct = ng ? Math.round((u.totalSpent - g.minTotal) / (ng.minTotal - g.minTotal) * 100) : 100;
-  const myOrders = orders.filter(o => o.email === u.email).reverse();
-  $("#myBody").innerHTML = `
-    <h2>${esc(u.name)}님</h2>
-    <p style="margin:0"><span class="tier-chip" style="background:${g.color}">${g.name}</span> 결제 금액의 ${g.rate}% 적립 · ${u.joinedAt} 가입</p>
-    <div class="box">
-      <div class="sum-row"><span>보유 포인트</span><b>${pts(u.points)}</b></div>
-      <div class="sum-row"><span>누적 구매 금액</span><span>${won(u.totalSpent)}</span></div>
-      <div class="progress" aria-hidden="true"><i style="width:${pct}%"></i></div>
-      <p class="hint" style="margin:0">${ng ? `${won(ng.minTotal - u.totalSpent)} 더 구매하면 ${ng.name} 등급 (${ng.rate}% 적립)` : "최고 등급이에요. 감사합니다!"}</p>
-    </div>
-    <b>주문 내역 (${myOrders.length}건)</b>
-    <div class="mini-list">${myOrders.length ? myOrders.map(o => `
-      <div class="order-card"><div class="top"><span>${o.date} · ${o.orderNo}</span><b>${won(o.paid)}</b></div>
-        <div class="items">${o.items.map(i => `${esc(i.name)}(${esc(i.color)}/${i.size}) ${i.qty}개`).join(", ")}</div>
-        <div class="items">${o.payMethod} · 포인트 사용 ${pts(o.usedPoint)} · 적립 ${pts(o.earnedPoint)}</div></div>`).join("") : `<p class="hint">아직 주문이 없어요.</p>`}</div>
-    <b style="display:block;margin-top:18px">포인트 내역</b>
-    <ul class="history mini-list">${u.history.slice().reverse().map(h => `<li><span>${h.date} ${esc(h.text)}</span><span class="${h.amount > 0 ? "plus" : "minus"}">${h.amount > 0 ? "+" : ""}${pts(h.amount)}</span></li>`).join("")}</ul>
-    <button class="btn ghost block" id="logout" style="margin-top:20px">로그아웃</button>`;
-  $("#logout").onclick = () => { session = null; store.set("session", null); closeAll(); renderAll(); toast("로그아웃했어요."); };
+/* ---------- 마이페이지 : 이름 · 등급 · 포인트 (shop_profiles) + 주문 내역 ---------- */
+async function openMy() {
+  const g = myGrade();
+  $("#myBody").innerHTML = `<h2>${esc(me.name)}님</h2><p class="hint">불러오는 중…</p>`;
   open($("#myModal"));
+  // 내 주문: SELECT * FROM shop_orders (+ shop_order_items) — 보안 규칙이 내 주문만 보여 줍니다
+  const { data: orders, error } = await db.from("shop_orders").select("*, shop_order_items(*)").order("id", { ascending: false });
+  if (error) console.error("주문 읽기 실패:", error.message);
+  const list = orders || [];
+  $("#myBody").innerHTML = `
+    <h2>${esc(me.name)}님</h2>
+    <p style="margin:0"><span class="tier-chip" style="background:${g.color}">${g.name}</span> 결제 금액의 ${g.rate}% 적립</p>
+    <div class="box">
+      <div class="sum-row"><span>이름</span><b>${esc(me.name)}</b></div>
+      <div class="sum-row"><span>이메일</span><span>${esc(me.email || "")}</span></div>
+      <div class="sum-row"><span>등급</span><span>${g.name} (${esc(me.grade || "WELCOME")})</span></div>
+      <div class="sum-row"><span>보유 포인트</span><b>${pts(me.points)}</b></div>
+    </div>
+    <b>주문 내역 (${list.length}건)</b>
+    <div class="mini-list">${list.length ? list.map(o => `
+      <div class="order-card"><div class="top"><span>${dateOf(o.created_at)} · 주문번호 ${o.id}${o.status ? ` · ${esc(o.status)}` : ""}</span><b>${won(o.total)}</b></div>
+        <div class="items">${(o.shop_order_items || []).map(i => `${esc(findProduct(i.product_id)?.name || "상품 " + i.product_id)} ${i.qty}개`).join(", ")}</div></div>`).join("")
+      : `<p class="hint">${error ? "주문 내역을 불러오지 못했어요." : "아직 주문이 없어요."}</p>`}</div>
+    <button class="btn ghost block" id="logout" style="margin-top:20px">로그아웃</button>`;
+  $("#logout").onclick = logout;
 }
 
-/* ---------- 체험 결제 (주문 내역만 남기기) ---------- */
+/* ---------- 체험 결제 → shop_orders + shop_order_items 에 저장 ---------- */
 function startCheckout() {
   if (!cart.length) return;
-  if (!me()) { afterLogin = startCheckout; openAuth("login"); toast("주문하려면 로그인해 주세요."); return; }
-  const short = cart.find(c => qtyInCart(c.id) > stockOf(c.id));
+  if (!me) { afterLogin = startCheckout; openAuth("login"); toast("주문하려면 로그인해 주세요."); return; }   // ① 로그인 확인
+  const short = cart.find(c => qtyInCart(c.id) > findProduct(c.id).stock);
   if (short) { toast(`재고가 부족해요: ${findProduct(short.id).name}`); renderCart(); open($("#cart")); return; }
-  const u = me(), g = gradeOf(u.totalSpent), sub = subtotal(), ship = shippingOf(sub);
+  const g = myGrade(), total = subtotal();
   $("#checkoutBody").innerHTML = `
     <h2>주문/결제</h2>
-    <div class="box">${cart.map(c => { const p = findProduct(c.id); return `<div class="sum-row"><span>${esc(p.name)} (${esc(p.color)}/${c.size}) × ${c.qty}</span><span>${won(p.price * c.qty)}</span></div>`; }).join("")}</div>
-    <label class="f">받는 분<input id="coName" value="${esc(u.name)}" autocomplete="name"></label>
-    <label class="f">연락처<input id="coPhone" value="${esc(u.phone)}" autocomplete="tel"></label>
+    <div class="box">${cart.map(c => { const p = findProduct(c.id); return `<div class="sum-row"><span>${esc(p.name)} (${c.size}) × ${c.qty}</span><span>${won(p.price * c.qty)}</span></div>`; }).join("")}</div>
+    <label class="f">받는 분<input id="coName" value="${esc(me.name)}" autocomplete="name"></label>
     <label class="f">배송 주소<input id="coAddr" placeholder="도로명 주소와 상세 주소" autocomplete="street-address"></label>
-    <b style="font-size:14px">포인트 사용</b> <span class="hint">보유 ${pts(u.points)} · ${pts(MIN_USE_POINT)}부터 사용 가능</span>
-    <div class="point-use" style="margin:6px 0 16px"><input id="coPoint" type="number" min="0" step="100" value="0" inputmode="numeric" style="padding:11px 12px;border:1px solid var(--line);border-radius:4px;background:var(--surface)"><button class="btn ghost" id="useAll" type="button">전액 사용</button></div>
     <b style="font-size:14px">결제 수단</b>
     <div class="pay-methods">
       <label><input type="radio" name="pay" value="신용카드" checked>신용카드</label>
       <label><input type="radio" name="pay" value="계좌이체">계좌이체</label>
       <label><input type="radio" name="pay" value="간편결제">간편결제</label>
     </div>
-    <div class="box" id="coSum"></div>
+    <div class="box">
+      <div class="sum-row"><span>상품 금액</span><span>${won(total)}</span></div>
+      <div class="sum-row"><span>배송비</span><span>무료</span></div>
+      <div class="sum-row total"><span>결제 금액</span><span>${won(total)}</span></div>
+      <div class="sum-row" style="color:var(--green)"><span>${g.name} 등급 적립 예정 (${g.rate}%)</span><b>+${pts(Math.floor(total * g.rate / 100))}</b></div>
+    </div>
     <p class="err" id="coErr"></p>
-    <button class="btn block" id="payBtn"></button>
+    <button class="btn block" id="payBtn">${won(total)} 체험 결제하기</button>
     <p class="hint" style="text-align:center;margin-top:10px">체험 결제입니다. 실제 금액이 청구되지 않아요.</p>`;
-  const maxUse = Math.min(u.points, sub + ship);
-  const calc = () => {
-    let use = Math.floor((+$("#coPoint").value || 0) / 100) * 100;
-    use = Math.max(0, Math.min(use, maxUse));
-    const valid = use === 0 || use >= MIN_USE_POINT;
-    const paid = sub + ship - (valid ? use : 0), earn = Math.floor(paid * g.rate / 100);
-    $("#coSum").innerHTML = `
-      <div class="sum-row"><span>상품 금액</span><span>${won(sub)}</span></div>
-      <div class="sum-row"><span>배송비</span><span>${ship ? won(ship) : "무료"}</span></div>
-      <div class="sum-row"><span>포인트 사용</span><span class="minus">−${won(valid ? use : 0)}</span></div>
-      <div class="sum-row total"><span>결제 금액</span><span>${won(paid)}</span></div>
-      <div class="sum-row" style="color:var(--green)"><span>${g.name} 등급 적립 (${g.rate}%)</span><b>+${pts(earn)}</b></div>`;
-    $("#coErr").textContent = valid ? "" : `포인트는 ${pts(MIN_USE_POINT)}부터 사용할 수 있어요.`;
-    $("#payBtn").textContent = `${won(paid)} 결제하기`;
-    return { use: valid ? use : 0, paid, earn, valid };
-  };
-  $("#coPoint").oninput = calc;
-  $("#useAll").onclick = () => { $("#coPoint").value = Math.floor(maxUse / 100) * 100; calc(); };
-  calc();
   $("#payBtn").onclick = () => {
-    const r = calc(); if (!r.valid) return;
-    const receiver = $("#coName").value.trim(), phone = $("#coPhone").value.trim(), address = $("#coAddr").value.trim();
-    if (!receiver || !phone || address.length < 5) return ($("#coErr").textContent = "받는 분, 연락처, 배송 주소를 모두 입력해 주세요.");
-    const btn = $("#payBtn"); btn.disabled = true; btn.textContent = "결제를 진행하고 있어요…";
-    setTimeout(() => finishOrder(r, { receiver, phone, address, payMethod: $("[name=pay]:checked").value }), 900);
+    if (!$("#coName").value.trim() || $("#coAddr").value.trim().length < 5) return ($("#coErr").textContent = "받는 분과 배송 주소를 입력해 주세요.");
+    placeOrder();
   };
   open($("#checkoutModal"));
 }
-function finishOrder(r, ship) {
-  const u = me(), before = gradeOf(u.totalSpent), sub = subtotal();
-  const orderNo = "RS" + Date.now().toString().slice(-8);
-  // 주문 한 건 (shop_orders) + 주문에 담긴 상품들 (shop_order_items)
-  orders.push({
-    orderNo, email: u.email, date: today(), ...ship,
-    items: cart.map(c => { const p = findProduct(c.id); return { productId: p.id, name: p.name, color: p.color, size: c.size, qty: c.qty, price: p.price }; }),
-    subtotal: sub, shipping: shippingOf(sub), usedPoint: r.use, paid: r.paid, earnedPoint: r.earn
-  });
-  store.set("orders", orders);
-  cart.forEach(c => (stock[c.id] -= c.qty)); store.set("stock", stock);
-  if (r.use) { u.points -= r.use; u.history.push({ date: today(), text: `주문 ${orderNo} 포인트 사용`, amount: -r.use }); }
-  u.points += r.earn; u.history.push({ date: today(), text: `주문 ${orderNo} 구매 적립`, amount: r.earn });
-  u.totalSpent += r.paid;
-  const after = gradeOf(u.totalSpent);
-  saveMembers(); cart = []; saveCart(); renderAll();
+async function placeOrder() {
+  const btn = $("#payBtn"); btn.disabled = true; btn.textContent = "주문을 저장하고 있어요…";
+  // 같은 상품은 (사이즈가 달라도) 수량을 합쳐 한 줄로 보냅니다
+  const merged = {};
+  cart.forEach(c => { merged[c.id] = (merged[c.id] || 0) + c.qty; });
+  const items = Object.entries(merged).map(([id, qty]) => ({ product_id: +id, qty, unit_price: findProduct(+id).price }));
+  const total = items.reduce((s, i) => s + i.unit_price * i.qty, 0);
+
+  // ② shop_orders 에 { total } 한 줄 → 방금 만든 주문의 id 받기 (user_id · status 는 DB 가 넣습니다)
+  const { data: order, error: e1 } = await db.from("shop_orders").insert({ total }).select("id").single();
+  if (e1) { console.error("주문 저장 실패:", e1.message); return orderFail(e1); }
+
+  // ③ 그 id 로 shop_order_items 에 상품마다 한 줄
+  const { error: e2 } = await db.from("shop_order_items").insert(items.map(i => ({ order_id: order.id, ...i })));
+  if (e2) { console.error("주문 상세 저장 실패:", e2.message); return orderFail(e2); }
+
+  // ④ 성공하면 장바구니 비우기 → 표에서 상품(재고)과 내 정보(포인트 · 등급)를 다시 읽기
+  cart = []; saveCart();
+  await Promise.all([loadProducts(), loadMe()]);
+  renderAll();
   $("#checkoutBody").innerHTML = `
     <div class="done-icon" aria-hidden="true">✓</div>
     <h2>주문이 완료됐어요</h2>
-    <p>주문번호 <b>${orderNo}</b> · ${ship.payMethod}</p>
+    <p>주문번호 <b>${order.id}</b></p>
     <div class="box">
-      <div class="sum-row"><span>결제 금액</span><b>${won(r.paid)}</b></div>
-      <div class="sum-row" style="color:var(--green)"><span>적립 포인트</span><b>+${pts(r.earn)}</b></div>
-      <div class="sum-row"><span>현재 보유 포인트</span><span>${pts(u.points)}</span></div>
+      <div class="sum-row"><span>결제 금액</span><b>${won(total)}</b></div>
+      <div class="sum-row"><span>담은 상품</span><span>${items.length}종 · ${items.reduce((s, i) => s + i.qty, 0)}개</span></div>
+      <div class="sum-row"><span>현재 보유 포인트</span><span>${pts(me ? me.points : 0)}</span></div>
     </div>
-    ${after.id !== before.id ? `<p style="background:var(--thread);color:#1A1D1B;padding:12px 14px;font-weight:700">축하해요! ${after.name} 등급이 됐어요. 다음 주문부터 ${after.rate}% 적립돼요.</p>` : ""}
-    <p class="hint">주문 내역은 마이페이지에서 확인할 수 있어요. 상품은 2~3일 안에 출고됩니다.</p>
+    <p class="hint">주문 내역은 마이페이지에서 확인할 수 있어요.</p>
     <button class="btn green block" data-close>쇼핑 계속하기</button>`;
+}
+function orderFail(error) {
+  $("#coErr").textContent = `주문을 저장하지 못했어요. (${errorText(error)})`;
+  const btn = $("#payBtn"); btn.disabled = false; btn.textContent = "다시 결제하기";
 }
 
 /* ---------- 멤버십 표 ---------- */
 function renderTiers() {
-  const u = me(), mine = u ? gradeOf(u.totalSpent).id : null;
+  const mine = me ? myGrade().code : null;
   $("#tiers").innerHTML = GRADES.map(g => `
-    <div class="tier ${g.id === mine ? "mine" : ""}">
+    <div class="tier ${g.code === mine ? "mine" : ""}">
       <div class="bar" style="background:${g.color}"></div>
       <h3 style="color:${g.color}">${g.name}</h3>
       <div class="hint">${g.minTotal ? `누적 ${won(g.minTotal)} 이상` : "가입 즉시"}</div>
@@ -474,4 +473,14 @@ function renderTiers() {
 }
 
 function renderAll() { renderHeader(); renderCats(); renderGrid(); renderCart(); renderTiers(); }
-renderAll();
+
+/* ---------- 시작 : 표에서 상품과 내 정보를 읽어 화면을 그립니다 ---------- */
+(async function start() {
+  renderTiers();
+  $("#grid").innerHTML = `<p class="empty empty-grid">상품을 불러오고 있어요…</p>`;
+  await Promise.all([loadProducts(), loadMe()]);
+  renderAll();
+  db.auth.onAuthStateChange(async (event) => {
+    if (event === "SIGNED_OUT") { me = null; renderAll(); }
+  });
+})();
