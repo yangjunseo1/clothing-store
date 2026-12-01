@@ -11,25 +11,26 @@
    GRADES → shop_profiles.grade
    ===================================================================== */
 const CATEGORIES = [
-  { id: "jeans",  name: "청바지" },
-  { id: "hoodie", name: "후드티" },
-  { id: "shirt",  name: "셔츠" },
-  { id: "outer",  name: "아우터" }
+  { id: "jeans",  name: "청바지", img: "https://images.unsplash.com/photo-1565084888279-aca607ecce0c?auto=format&fit=crop&w=900&q=80" },
+  { id: "hoodie", name: "후드티", img: "https://images.unsplash.com/photo-1564557287817-3785e38ec1f5?auto=format&fit=crop&w=900&q=80" },
+  { id: "shirt",  name: "셔츠",   img: "https://images.unsplash.com/photo-1642764873649-5c228ce3fe74?auto=format&fit=crop&w=900&q=80" },
+  { id: "outer",  name: "아우터", img: "https://images.unsplash.com/photo-1555583743-991174c11425?auto=format&fit=crop&w=900&q=80" }
 ];
 
+// 상품 사진: Unsplash (무료 사용 가능한 Unsplash License 사진)
 const PRODUCTS = [
-  { id: 1,  name: "셀비지 스트레이트 진", category: "jeans",  color: "인디고",       price: 89000,  stock: 20, img: "img/jeans-indigo.svg",    tag: "베스트", sizes: ["28", "30", "32", "34", "36"], desc: "14oz 일본산 셀비지 데님. 허리부터 발목까지 곧게 떨어지는 기본 스트레이트 핏입니다." },
-  { id: 2,  name: "와이드 데님 팬츠",     category: "jeans",  color: "라이트워시",   price: 79000,  stock: 14, img: "img/jeans-light.svg",     tag: "",      sizes: ["26", "28", "30", "32", "34"], desc: "밑위가 넉넉하고 통이 넓은 와이드 핏. 스톤워시로 처음부터 부드럽게 입을 수 있어요." },
-  { id: 3,  name: "블랙 슬림 진",         category: "jeans",  color: "블랙",         price: 75000,  stock: 3,  img: "img/jeans-black.svg",     tag: "",      sizes: ["28", "30", "32", "34"],       desc: "스판이 2% 섞인 슬림 핏. 물이 잘 빠지지 않는 블랙 데님입니다." },
-  { id: 4,  name: "레드라인 테이퍼드 진", category: "jeans",  color: "로우 데님",    price: 99000,  stock: 10, img: "img/jeans-raw.svg",       tag: "신상품", sizes: ["28", "30", "32", "34", "36"], desc: "워싱을 하지 않은 로우 데님. 입을수록 생기는 주름과 색 빠짐을 즐기는 테이퍼드 핏입니다." },
-  { id: 5,  name: "헤비 기모 후드",       category: "hoodie", color: "포레스트 그린", price: 69000,  stock: 25, img: "img/hoodie-green.svg",    tag: "베스트", sizes: ["S", "M", "L", "XL"],          desc: "420g 기모 원단과 2중 립 소매. 세탁해도 형태가 잘 유지됩니다." },
-  { id: 6,  name: "헤비 기모 후드",       category: "hoodie", color: "브릭 레드",    price: 69000,  stock: 12, img: "img/hoodie-red.svg",      tag: "",      sizes: ["S", "M", "L", "XL"],          desc: "포레스트 그린과 같은 원단, 다른 색. 청바지와 가장 잘 어울리는 레드입니다." },
-  { id: 7,  name: "후드 집업",            category: "hoodie", color: "오트밀",       price: 79000,  stock: 8,  img: "img/hoodie-oat.svg",      tag: "신상품", sizes: ["S", "M", "L", "XL"],          desc: "금속 투웨이 지퍼와 레드 스트링. 셔츠 위에 걸치기 좋은 집업입니다." },
-  { id: 8,  name: "오버핏 후드",          category: "hoodie", color: "차콜",         price: 65000,  stock: 0,  img: "img/hoodie-charcoal.svg", tag: "",      sizes: ["M", "L", "XL"],               desc: "어깨선이 내려간 오버핏. 한 사이즈 작게 골라도 넉넉합니다." },
-  { id: 9,  name: "플란넬 체크 셔츠",     category: "shirt",  color: "레드 체크",    price: 59000,  stock: 15, img: "img/shirt-flannel.svg",   tag: "신상품", sizes: ["S", "M", "L", "XL"],          desc: "양면 기모 플란넬 원단. 후드티 위에 겹쳐 입거나 재킷처럼 걸쳐도 좋아요." },
-  { id: 10, name: "샴브레이 데님 셔츠",   category: "shirt",  color: "라이트 블루",  price: 65000,  stock: 9,  img: "img/shirt-chambray.svg",  tag: "",      sizes: ["S", "M", "L", "XL"],          desc: "얇고 부드러운 샴브레이 원단. 청바지와 톤을 맞춘 데님 온 데님 코디에 알맞습니다." },
-  { id: 11, name: "14oz 데님 트러커 재킷", category: "outer", color: "인디고",       price: 129000, stock: 6,  img: "img/jacket-indigo.svg",   tag: "베스트", sizes: ["S", "M", "L", "XL"],          desc: "청바지와 같은 셀비지 원단으로 만든 트러커 재킷. 레드 안감이 살짝 보입니다." },
-  { id: 12, name: "블랙 데님 재킷",       category: "outer",  color: "블랙",         price: 119000, stock: 4,  img: "img/jacket-black.svg",    tag: "",      sizes: ["M", "L", "XL"],               desc: "색이 잘 빠지지 않는 블랙 데님 재킷. 그린 안감과 금빛 버튼으로 마무리했어요." }
+  { id: 1,  name: "셀비지 스트레이트 진", category: "jeans",  color: "인디고",       price: 89000,  stock: 20, img: "https://images.unsplash.com/photo-1714143136372-ddaf8b606da7?auto=format&fit=crop&w=900&q=80", tag: "베스트", sizes: ["28", "30", "32", "34", "36"], desc: "14oz 셀비지 데님. 허리부터 발목까지 곧게 떨어지는 기본 스트레이트 핏입니다." },
+  { id: 2,  name: "와이드 데님 팬츠",     category: "jeans",  color: "미디엄 블루",  price: 79000,  stock: 14, img: "https://images.unsplash.com/photo-1624378440847-4a64ee1a889d?auto=format&fit=crop&w=900&q=80", tag: "",      sizes: ["26", "28", "30", "32", "34"], desc: "밑위가 넉넉하고 통이 넓은 와이드 핏. 스톤워시로 처음부터 부드럽게 입을 수 있어요." },
+  { id: 3,  name: "빈티지 워싱 진",       category: "jeans",  color: "라이트 블루",  price: 75000,  stock: 3,  img: "https://images.unsplash.com/photo-1714143136367-7bb68f3f0669?auto=format&fit=crop&w=900&q=80", tag: "",      sizes: ["28", "30", "32", "34"],       desc: "여러 번 빤 것처럼 자연스럽게 색을 뺀 빈티지 워싱. 뒷주머니 스티치가 포인트입니다." },
+  { id: 4,  name: "헤비 기모 후드",       category: "hoodie", color: "멜란지 그레이", price: 69000,  stock: 25, img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=80", tag: "베스트", sizes: ["S", "M", "L", "XL"],          desc: "420g 기모 원단과 2중 립 소매. 세탁해도 형태가 잘 유지됩니다." },
+  { id: 5,  name: "오버핏 후드",          category: "hoodie", color: "화이트",       price: 69000,  stock: 12, img: "https://images.unsplash.com/photo-1601063476271-a159c71ab0b3?auto=format&fit=crop&w=900&q=80", tag: "신상품", sizes: ["S", "M", "L", "XL"],          desc: "어깨선이 내려간 오버핏 화이트 후드. 청바지 어떤 색과도 잘 어울려요." },
+  { id: 6,  name: "후드 집업",            category: "hoodie", color: "블랙",         price: 79000,  stock: 8,  img: "https://images.unsplash.com/photo-1579572331145-5e53b299c64e?auto=format&fit=crop&w=900&q=80", tag: "",      sizes: ["S", "M", "L", "XL"],          desc: "금속 투웨이 지퍼를 단 블랙 집업. 셔츠 위에 걸치기 좋습니다." },
+  { id: 7,  name: "릴랙스 후드",          category: "hoodie", color: "브라운",       price: 65000,  stock: 0,  img: "https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?auto=format&fit=crop&w=900&q=80", tag: "",      sizes: ["M", "L", "XL"],               desc: "따뜻한 브라운 컬러의 릴랙스 핏 후드. 한 사이즈 작게 골라도 넉넉합니다." },
+  { id: 8,  name: "옥스퍼드 셔츠",        category: "shirt",  color: "블루",         price: 49000,  stock: 18, img: "https://images.unsplash.com/photo-1602810316693-3667c854239a?auto=format&fit=crop&w=900&q=80", tag: "베스트", sizes: ["S", "M", "L", "XL"],          desc: "도톰한 옥스퍼드 원단의 기본 셔츠. 청바지와 입으면 가장 깔끔한 조합입니다." },
+  { id: 9,  name: "옥스퍼드 셔츠",        category: "shirt",  color: "화이트",       price: 49000,  stock: 15, img: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=900&q=80", tag: "",      sizes: ["S", "M", "L", "XL"],          desc: "블루와 같은 원단의 화이트. 발표 날에도, 주말에도 손이 가는 셔츠입니다." },
+  { id: 10, name: "플란넬 체크 셔츠",     category: "shirt",  color: "브라운 체크",  price: 59000,  stock: 9,  img: "https://images.unsplash.com/photo-1517384444713-ec340d75746d?auto=format&fit=crop&w=900&q=80", tag: "신상품", sizes: ["S", "M", "L", "XL"],          desc: "양면 기모 플란넬 원단. 후드티 위에 겹쳐 입거나 재킷처럼 걸쳐도 좋아요." },
+  { id: 11, name: "데님 트러커 재킷",     category: "outer",  color: "라이트워시",   price: 129000, stock: 6,  img: "https://images.unsplash.com/photo-1543076447-215ad9ba6923?auto=format&fit=crop&w=900&q=80", tag: "베스트", sizes: ["S", "M", "L", "XL"],          desc: "가볍게 워싱한 클래식 트러커 재킷. 후드티 위에 레이어드하기 좋습니다." },
+  { id: 12, name: "데님 셔츠 재킷",       category: "outer",  color: "인디고",       price: 119000, stock: 4,  img: "https://images.unsplash.com/photo-1611312449408-fcece27cdbb7?auto=format&fit=crop&w=900&q=80", tag: "",      sizes: ["M", "L", "XL"],               desc: "셔츠처럼 가볍게 입는 인디고 데님 재킷. 입을수록 색이 자연스럽게 빠집니다." }
 ];
 
 const GRADES = [
@@ -163,8 +164,7 @@ go(0); startSlides();
 let filter = "all", keyword = "", sortBy = "rec";
 function renderCats() {
   $("#cats").innerHTML = CATEGORIES.map(c => {
-    const first = PRODUCTS.find(p => p.category === c.id);
-    return `<button class="cat" data-jump="${c.id}"><img src="${first.img}" alt="" loading="lazy"><span>${c.name}<small>${PRODUCTS.filter(p => p.category === c.id).length}</small></span></button>`;
+    return `<button class="cat" data-jump="${c.id}"><img src="${c.img}" alt="" loading="lazy"><span>${c.name}<small>${PRODUCTS.filter(p => p.category === c.id).length}</small></span></button>`;
   }).join("");
   $("#filters").innerHTML = [{ id: "all", name: "전체" }, ...CATEGORIES].map(c => {
     const n = c.id === "all" ? PRODUCTS.length : PRODUCTS.filter(p => p.category === c.id).length;

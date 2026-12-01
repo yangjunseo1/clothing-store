@@ -260,3 +260,18 @@ label.f input,label.f select{display:block;width:100%;margin-top:6px;padding:11p
 }
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- 실제 사진용 ---------- */
+.slide img{object-position:center}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,12,11,.72) 0%,rgba(10,12,11,.45) 45%,rgba(10,12,11,.05) 80%)}
+.slide .copy{z-index:1}
+.card .ph,.cat,.pd img,.line-item img{background:#E6E8E3}
+.card .ph img{object-position:center}
+.split a::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg-split,rgba(0,0,0,.55)) 35%,transparent 75%)}
+.split a img{width:100%;object-position:center}
+.split .txt{z-index:1;text-shadow:0 1px 4px rgba(0,0,0,.35)}
+.pd img{object-fit:cover}
+.line-item img{object-fit:cover}
+@media (max-width:640px){
+  .slide::after{background:linear-gradient(180deg,rgba(10,12,11,.75) 0%,rgba(10,12,11,.35) 60%,rgba(10,12,11,.15) 100%)}
+}

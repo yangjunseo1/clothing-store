@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="레드셀비지 - 대학생을 위한 데님 & 캐주얼 의류 쇼핑몰">
+<title>레드셀비지 — 데님 & 캐주얼</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<div class="ribbon">지금 가입하면 <b>3,000P</b> 바로 적립 · 5만 원 이상 무료배송</div>
+
+<!-- ===== 머리말 · 메뉴 ===== -->
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="레드셀비지 홈"><i></i><span>레드셀비지</span></a>
+    <ul class="menu" id="menu"></ul>
+    <div class="nav-right">
+      <div class="who" id="who"></div>
+      <button class="icon-btn" id="accountBtn">로그인</button>
+      <button class="icon-btn" id="cartBtn" aria-label="장바구니">장바구니<span class="badge" id="cartCount" hidden>0</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ===== 첫 화면 슬라이드 (사진 4장, 6초마다 교차) ===== -->
+  <section class="hero" aria-roledescription="carousel" aria-label="이번 시즌 소개" style="padding:0">
+    <div class="slides" id="slides">
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="1 / 4">
+        <img src="https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=1800&q=80" alt="옷걸이에 걸린 여러 색의 청바지">
+        <div class="copy"><span class="kick">DENIM</span><h2>빨간 실 한 줄이 다른 청바지</h2><p>밑단 안쪽 셀비지 라인까지 신경 쓴 14oz 데님. 입을수록 내 몸에 맞게 색이 빠집니다.</p><button class="btn" data-jump="jeans">청바지 보기</button></div>
+      </div>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="2 / 4">
+        <img src="https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?auto=format&fit=crop&w=1800&q=80" alt="빨랫줄에 걸린 흰 후드티와 청바지">
+        <div class="copy"><span class="kick">HOODIE</span><h2>무겁고 따뜻한 헤비 후드</h2><p>420g 기모 원단, 늘어나지 않는 2중 립 소매. 강의실에서도 동아리방에서도 매일 입게 됩니다.</p><button class="btn" data-jump="hoodie">후드티 보기</button></div>
+      </div>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="3 / 4">
+        <img src="https://images.unsplash.com/photo-1629426958003-35a5583b2977?auto=format&fit=crop&w=1800&q=80" alt="옷걸이에 걸린 여러 가지 옷">
+        <div class="copy"><span class="kick">NEW · 셔츠 & 아우터</span><h2>청바지와 짝이 되는 옷</h2><p>옥스퍼드·플란넬 셔츠와 데님 재킷이 새로 들어왔어요. 함께 사면 포인트도 함께 쌓입니다.</p><button class="btn" data-jump="all">전체 상품 보기</button></div>
+      </div>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="4 / 4">
+        <img src="https://images.unsplash.com/photo-1604176354204-9268737828e4?auto=format&fit=crop&w=1800&q=80" alt="접어 쌓은 청바지를 든 사람">
+        <div class="copy"><span class="kick">MEMBERSHIP</span><h2>입을수록 등급이 오릅니다</h2><p>구매 금액에 따라 그린부터 레드까지 네 단계. 레드 회원은 결제 금액의 7%를 돌려받아요.</p><button class="btn" data-jump="membership">멤버십 혜택 보기</button></div>
+      </div>
+    </div>
+    <div class="hero-ctrl"><div class="wrap">
+      <div class="dots" id="dots"></div>
+      <span class="counter" id="counter">1 / 4</span>
+      <div class="arrows"><button id="prev" aria-label="이전 슬라이드">‹</button><button id="next" aria-label="다음 슬라이드">›</button></div>
+    </div></div>
+  </section>
+
+  <!-- ===== 분류별 쇼핑 ===== -->
+  <section style="padding-bottom:0">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>분류별 쇼핑</h2><p>청바지 하나에 맞춰 입는 네 가지 옷.</p></div></div>
+      <div class="cats" id="cats"></div>
+    </div>
+  </section>
+
+  <!-- ===== 상품 목록 · 검색 · 분류 필터 ===== -->
+  <section id="shop">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2>이번 시즌 상품</h2><p>모든 상품은 결제 금액의 1~7%가 포인트로 적립됩니다.</p></div>
+      </div>
+      <div class="tools">
+        <div class="filters" id="filters"></div>
+        <form class="search" id="searchForm" role="search">
+          <input type="search" id="q" placeholder="상품 이름·색상 검색" aria-label="상품 검색">
+          <select id="sort" aria-label="정렬">
+            <option value="rec">추천순</option>
+            <option value="low">낮은 가격순</option>
+            <option value="high">높은 가격순</option>
+            <option value="new">신상품순</option>
+          </select>
+        </form>
+      </div>
+      <p class="result" id="result"></p>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- ===== 카테고리 분할 ===== -->
+  <section class="split" aria-label="대표 카테고리">
+    <a href="#shop" data-jump="jeans" style="background:var(--red);--bg-split:rgba(184,40,46,.93)">
+      <img src="https://images.unsplash.com/photo-1714729382668-7bc3bb261662?auto=format&fit=crop&w=1200&q=80" alt="" aria-hidden="true">
+      <div class="txt"><h3>청바지</h3><p>스트레이트, 와이드, 빈티지 워싱. 매일 입는 핏 세 가지.</p><u>청바지 보기</u></div>
+    </a>
+    <a href="#shop" data-jump="hoodie" style="background:var(--green);--bg-split:rgba(30,91,69,.93)">
+      <img src="https://images.unsplash.com/photo-1564557287817-3785e38ec1f5?auto=format&fit=crop&w=1200&q=80" alt="" aria-hidden="true">
+      <div class="txt"><h3>후드티</h3><p>헤비 후드부터 집업까지. 그레이·화이트·블랙·브라운.</p><u>후드티 보기</u></div>
+    </a>
+  </section>
+
+  <!-- ===== 멤버십 ===== -->
+  <section id="membership">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>등급별 포인트 적립</h2><p>누적 구매 금액에 따라 등급이 자동으로 올라갑니다.</p></div></div>
+      <div class="tiers" id="tiers"></div>
+      <div class="perks">
+        <div class="perk"><b>가입 즉시 3,000P</b><span>회원가입만 해도 첫 주문에 바로 쓸 수 있어요.</span></div>
+        <div class="perk"><b>1P = 1원</b><span>1,000P부터 결제할 때 현금처럼 사용할 수 있어요.</span></div>
+        <div class="perk"><b>등급 자동 상향</b><span>결제가 끝나는 순간 누적 금액을 다시 계산해요.</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== 가게 정보 ===== -->
+<footer>
+  <div class="wrap">
+    <div><a class="logo" href="#top"><i></i><span>레드셀비지</span></a><p style="margin-top:14px">대학생을 위한 데님 & 캐주얼 의류 쇼핑몰</p></div>
+    <div>
+      <p>고객센터 1588-0000 (평일 10:00–17:00)</p>
+      <p>상호 레드셀비지 · 대표 양준서 · 사업자등록번호 000-00-00000</p>
+      <p>「경영데이터베이스및실습」 수업 프로젝트 · 체험 결제만 가능하며 실제 결제는 이루어지지 않습니다.</p>
+      <p>사진: <a href="https://unsplash.com" target="_blank" rel="noopener" style="color:#fff">Unsplash</a> (Unsplash License) · © 2026 레드셀비지</p>
+    </div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+
+<!-- ===== 장바구니 ===== -->
+<aside class="drawer" id="cart" aria-label="장바구니" aria-hidden="true">
+  <div class="d-head"><h2>장바구니</h2><button class="x" data-close aria-label="닫기">×</button></div>
+  <div class="d-body" id="cartBody"></div>
+  <div class="d-foot" id="cartFoot"></div>
+</aside>
+
+<!-- ===== 상품 상세 ===== -->
+<div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="pdName">
+  <div class="panel wide"><button class="x" data-close aria-label="닫기">×</button><div class="pd" id="pdBody"></div></div>
+</div>
+
+<!-- ===== 로그인 / 회원가입 ===== -->
+<div class="modal" id="authModal" role="dialog" aria-modal="true" aria-label="로그인 또는 회원가입">
+  <div class="panel"><button class="x" data-close aria-label="닫기">×</button>
+    <div class="inner">
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="login">로그인</button>
+        <button role="tab" aria-selected="false" data-tab="signup">회원가입</button>
+      </div>
+      <form id="loginForm" novalidate>
+        <label class="f">이메일<input type="email" name="email" autocomplete="email" required></label>
+        <label class="f">비밀번호<input type="password" name="pw" autocomplete="current-password" required></label>
+        <p class="err" id="loginErr"></p>
+        <button class="btn block">로그인</button>
+        <p class="hint" style="margin-top:12px">처음이신가요? 회원가입 탭에서 가입하면 3,000P를 드려요.</p>
+      </form>
+      <form id="signupForm" novalidate hidden>
+        <label class="f">이름<input name="name" autocomplete="name" required></label>
+        <label class="f">이메일<input type="email" name="email" autocomplete="email" required></label>
+        <label class="f">비밀번호 (8자 이상)<input type="password" name="pw" autocomplete="new-password" minlength="8" required></label>
+        <label class="f">비밀번호 확인<input type="password" name="pw2" autocomplete="new-password" required></label>
+        <label class="f">휴대폰 번호<input type="tel" name="phone" autocomplete="tel" placeholder="010-0000-0000" required></label>
+        <label class="chk"><input type="checkbox" name="agree" required> 이용약관 및 개인정보 수집·이용에 동의합니다 (필수)</label>
+        <label class="chk"><input type="checkbox" name="mkt"> 신상품·할인 소식 받기 (선택)</label>
+        <p class="err" id="signupErr"></p>
+        <button class="btn green block">가입하고 3,000P 받기</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 마이페이지 ===== -->
+<div class="modal" id="myModal" role="dialog" aria-modal="true" aria-label="마이페이지">
+  <div class="panel green-top"><button class="x" data-close aria-label="닫기">×</button><div class="inner" id="myBody"></div></div>
+</div>
+
+<!-- ===== 체험 결제 ===== -->
+<div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-label="주문 및 체험 결제">
+  <div class="panel"><button class="x" data-close aria-label="닫기">×</button><div class="inner" id="checkoutBody"></div></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
