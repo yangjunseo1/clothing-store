@@ -89,6 +89,19 @@ async function hash(text) { // 연습용 비밀번호 암호화 (실제 서비�
   }
   return btoa(unescape(encodeURIComponent(text)));
 }
+/* 사진이 안 열릴 때: 더 간단한 주소로 한 번 더 시도하고, 그래도 안 되면 상품 이름 상자를 보여 줍니다 */
+function imgFail(img) {
+  if (!img.dataset.retry && img.src.includes("images.unsplash.com")) {
+    img.dataset.retry = "1";
+    img.src = img.src.split("?")[0] + "?w=900";
+    return;
+  }
+  const box = img.parentElement;
+  img.style.display = "none";
+  if (box && !box.classList.contains("noimg")) { box.classList.add("noimg"); box.dataset.alt = img.alt || "레드셀비지"; }
+}
+document.addEventListener("error", e => { if (e.target.tagName === "IMG") imgFail(e.target); }, true);
+
 let toastTimer;
 function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("on"), 2600); }
 
@@ -208,6 +221,7 @@ function renderGrid() {
       <div class="ph"><img src="${p.img}" alt="${esc(p.color)} ${esc(p.name)}" loading="lazy">${tagHtml(p)}</div>
       <h3>${esc(p.name)}</h3><div class="meta">${catName(p.category)} · ${esc(p.color)}</div>
       <div class="price">${won(p.price)}</div>
+      <div class="stock ${left <= 5 ? "low" : ""}">${left === 0 ? "품절" : `재고 ${left}개`}</div>
       <div class="pt">${pts(Math.floor(p.price * g.rate / 100))} 적립${me() ? "" : " (그린 기준)"}</div>
     </button>`;
   }).join("") : `<p class="empty empty-grid">찾는 상품이 없어요. 다른 이름으로 검색해 보세요.</p>`;
@@ -272,7 +286,7 @@ function renderCart() {
     const p = findProduct(c.id);
     return `
     <div class="line-item"><img src="${p.img}" alt="">
-      <div><h4>${esc(p.name)}</h4><div class="opt">${esc(p.color)} / ${c.size}</div>
+      <div><h4>${esc(p.name)}</h4><div class="opt">${esc(p.color)} / ${c.size} · 재고 ${stockOf(c.id)}개</div>
         <div class="qty"><button data-q="-1" data-i="${i}" aria-label="수량 줄이기">−</button><span>${c.qty}</span><button data-q="1" data-i="${i}" aria-label="수량 늘리기">+</button></div></div>
       <div style="text-align:right"><b>${won(p.price * c.qty)}</b><br><button class="rm" data-rm="${i}">삭제</button></div>
     </div>`;

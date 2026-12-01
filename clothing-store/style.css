@@ -275,3 +275,8 @@ label.f input,label.f select{display:block;width:100%;margin-top:6px;padding:11p
 @media (max-width:640px){
   .slide::after{background:linear-gradient(180deg,rgba(10,12,11,.75) 0%,rgba(10,12,11,.35) 60%,rgba(10,12,11,.15) 100%)}
 }
+
+/* 사진이 안 열릴 때 보여 주는 상자 */
+.noimg{position:relative;background:linear-gradient(135deg,#1E5B45,#123D2E)!important}
+.noimg::before{content:attr(data-alt);position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center;color:#F3F4F0;font-weight:700;font-size:15px;line-height:1.4}
+.card .stock{margin-top:2px}
