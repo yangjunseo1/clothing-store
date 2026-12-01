@@ -3,239 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>레드셀비지 — 청바지 & 후드티</title>
+<meta name="description" content="레드셀비지 - 대학생을 위한 데님 & 캐주얼 의류 쇼핑몰">
+<title>레드셀비지 — 데님 & 캐주얼</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --red:#B8282E; --red-deep:#8E1C22;
-  --green:#1E5B45; --green-deep:#123D2E;
-  --thread:#F2C14E;          /* 포인트 컬러: 데님 스티치 실 색 */
-  --paper:#F3F4F0; --surface:#FFFFFF; --ink:#1A1D1B; --muted:#5E655F; --line:#D7DBD3;
-  --display:"Black Han Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-  color-scheme:light;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
-}
-@media (prefers-color-scheme:dark){
-  :root{--paper:#141816;--surface:#1D2220;--ink:#EEF0EC;--muted:#A3AAA4;--line:#333A36;--green:#2E7A5E;--red:#D2393F;color-scheme:dark}
-}
-*,*::before,*::after{box-sizing:inherit}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid var(--thread);outline-offset:2px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:4px;padding:12px 22px;font-weight:700;background:var(--red);color:#fff;transition:background .15s}
-.btn:hover{background:var(--red-deep)}
-.btn.green{background:var(--green)}.btn.green:hover{background:var(--green-deep)}
-.btn.ghost{background:transparent;border:2px solid currentColor;color:var(--ink)}
-.btn.block{width:100%}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-
-/* ---------- 상단 띠 + 헤더 ---------- */
-.ribbon{background:var(--green);color:#fff;font-size:14px;text-align:center;padding:8px 16px}
-.ribbon b{color:var(--thread)}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--paper);border-bottom:1px solid var(--line)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:41;background:var(--paper)}
-.nav{display:flex;align-items:center;gap:28px;height:68px}
-.logo{font-family:var(--display);font-size:28px;letter-spacing:-.5px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
-.logo i{display:block;width:8px;height:30px;background:var(--red);box-shadow:10px 0 0 var(--green)}
-.logo span{margin-left:10px}
-.menu{display:flex;gap:22px;list-style:none;margin:0;padding:0}
-.menu a{color:var(--ink);text-decoration:none;font-weight:500}
-.menu a:hover{color:var(--red)}
-.nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
-.who{font-size:14px;color:var(--muted);text-align:right;line-height:1.3}
-.who b{color:var(--ink)}
-.tier-chip{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:700;color:#fff}
-.icon-btn{position:relative;background:transparent;border:1px solid var(--line);border-radius:4px;padding:8px 14px;font-weight:500}
-.icon-btn:hover{border-color:var(--ink)}
-.badge{position:absolute;top:-8px;right:-8px;background:var(--red);color:#fff;font-size:12px;font-weight:700;min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center;padding:0 6px}
-
-/* ---------- 히어로 슬라이더 ---------- */
-.hero{position:relative;overflow:hidden;background:var(--ink);aspect-ratio:16/8;max-height:78vh;min-height:440px}
-.slides{display:flex;height:100%;transition:transform .7s cubic-bezier(.65,0,.35,1)}
-.slide{flex:0 0 100%;position:relative;height:100%}
-.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
-.slide .copy{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;max-width:1240px;margin:0 auto;padding:0 24px;color:#fff}
-.slide h2{font-family:var(--display);font-weight:400;font-size:clamp(38px,5.4vw,80px);line-height:1.05;margin:0 0 18px;max-width:7em;letter-spacing:-1px}
-.slide p{font-size:clamp(15px,1.4vw,19px);max-width:26em;margin:0 0 26px;opacity:.92}
-.slide .btn{align-self:flex-start;background:#fff;color:var(--ink)}
-.slide .btn:hover{background:var(--thread)}
-.slide.dark-text .copy{color:var(--ink)}
-.slide.dark-text .btn{background:var(--ink);color:#fff}
-.hero-ctrl{position:absolute;z-index:2;left:0;right:0;bottom:26px}
-.hero-ctrl .wrap{display:flex;align-items:center;gap:14px}
-.dots{display:flex;gap:8px}
-.dots button{width:36px;height:6px;border:0;padding:0;border-radius:3px;background:rgba(255,255,255,.4)}
-.dots button[aria-current="true"]{background:var(--thread)}
-.arrows{margin-left:auto;display:flex;gap:8px}
-.arrows button{width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(0,0,0,.25);color:#fff;font-size:20px}
-.arrows button:hover{background:var(--thread);color:var(--ink);border-color:var(--thread)}
-.counter{color:#fff;font-weight:700;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px rgba(0,0,0,.4)}
-
-/* ---------- 상품 ---------- */
-section{padding:72px 0}
-.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
-.sec-head h2{font-family:var(--display);font-weight:400;font-size:clamp(32px,4vw,48px);margin:0;line-height:1.1}
-.sec-head p{margin:6px 0 0;color:var(--muted)}
-.filters{display:flex;gap:6px;flex-wrap:wrap}
-.filters button{border:2px solid var(--ink);background:transparent;border-radius:99px;padding:7px 18px;font-weight:700}
-.filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 22px}
-.card{background:transparent;border:0;padding:0;text-align:left}
-.card .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--surface)}
-.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
-.card:hover .ph img{transform:scale(1.04)}
-.card .tag{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:2px}
-.card .tag.g{background:var(--green)}
-.card h3{margin:14px 0 2px;font-size:17px;font-weight:700}
-.card .meta{color:var(--muted);font-size:14px}
-.card .price{margin-top:6px;font-weight:700;font-size:17px}
-.card .pt{color:var(--green);font-size:13px;font-weight:500}
-
-/* ---------- 쇼케이스 (빨강/초록 분할) ---------- */
-.split{display:grid;grid-template-columns:1fr 1fr;padding:0}
-.split a{position:relative;display:block;min-height:420px;color:#fff;text-decoration:none;overflow:hidden}
-.split a img{position:absolute;top:0;right:0;width:62%;height:100%;object-fit:cover;object-position:78% center;transition:transform .5s}
-.split a:hover img{transform:scale(1.03)}
-.split .txt{position:relative;padding:48px;max-width:44%}
-.split h3{font-family:var(--display);font-weight:400;font-size:clamp(34px,4vw,54px);margin:0 0 10px;line-height:1.05}
-.split p{margin:0 0 20px}
-.split u{text-decoration:none;border-bottom:2px solid var(--thread);font-weight:700}
-
-/* ---------- 멤버십 ---------- */
-.tiers{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--ink)}
-.tier{padding:28px 24px;border-right:2px solid var(--ink);position:relative}
-.tier:last-child{border-right:0}
-.tier .bar{height:8px;margin:-28px -24px 22px}
-.tier h3{font-family:var(--display);font-weight:400;font-size:30px;margin:0}
-.tier .rate{font-size:44px;font-weight:700;line-height:1;margin:14px 0 4px;font-variant-numeric:tabular-nums}
-.tier .rate small{font-size:16px;font-weight:500;color:var(--muted)}
-.tier ul{margin:16px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
-.tier.mine{background:var(--surface)}
-.tier.mine::after{content:"내 등급";position:absolute;top:18px;right:18px;font-size:12px;font-weight:700;background:var(--thread);color:#1A1D1B;padding:2px 8px;border-radius:2px}
-.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:28px}
-.perk{border-top:2px solid var(--line);padding-top:14px}
-.perk b{display:block;font-size:17px}
-.perk span{color:var(--muted);font-size:15px}
-
-footer{background:var(--green-deep);color:#D5E0DA;padding:48px 0 calc(48px + env(safe-area-inset-bottom,0px));font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between}
-footer .logo{color:#fff}
-footer p{margin:4px 0}
-
-/* ---------- 레이어(모달/드로어) ---------- */
-.scrim{position:fixed;inset:0;background:rgba(10,14,12,.55);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
-.scrim.on{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--paper);z-index:70;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-.drawer.on{transform:none}
-.d-head{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line)}
-.d-head h2{margin:0;font-size:20px}
-.x{background:transparent;border:0;font-size:26px;line-height:1;padding:4px 8px}
-.d-body{flex:1;overflow:auto;padding:12px 22px}
-.d-foot{padding:18px 22px;border-top:1px solid var(--line)}
-.line-item{display:grid;grid-template-columns:72px 1fr auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
-.line-item img{width:72px;height:90px;object-fit:cover}
-.line-item h4{margin:0;font-size:15px}
-.line-item .opt{font-size:13px;color:var(--muted)}
-.qty{display:inline-flex;border:1px solid var(--line);margin-top:6px}
-.qty button{border:0;background:transparent;width:28px;height:28px}
-.qty span{min-width:28px;text-align:center;line-height:28px;font-variant-numeric:tabular-nums}
-.rm{background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline}
-.sum-row{display:flex;justify-content:space-between;margin:4px 0;font-variant-numeric:tabular-nums}
-.sum-row.total{font-size:20px;font-weight:700;margin-top:10px}
-.empty{text-align:center;color:var(--muted);padding:60px 10px}
-
-.modal{position:fixed;inset:0;z-index:80;display:none;place-items:center;padding:20px}
-.modal.on{display:grid}
-.panel{background:var(--paper);width:min(520px,100%);max-height:calc(100vh - 40px);overflow:auto;border-top:8px solid var(--red);position:relative}
-.panel.wide{width:min(900px,100%)}
-.panel.green-top{border-top-color:var(--green)}
-.panel .inner{padding:28px}
-.panel h2{margin:0 0 6px;font-family:var(--display);font-weight:400;font-size:32px}
-.panel .x{position:absolute;top:10px;right:10px}
-.tabs{display:flex;border-bottom:2px solid var(--line);margin-bottom:20px}
-.tabs button{flex:1;background:none;border:0;padding:12px;font-weight:700;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px}
-.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--red)}
-label.f{display:block;margin-bottom:14px;font-size:14px;font-weight:500}
-label.f input,label.f select{display:block;width:100%;margin-top:6px;padding:11px 12px;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
-.err{color:var(--red);font-size:14px;min-height:1.4em;margin:0 0 8px}
-.hint{font-size:13px;color:var(--muted)}
-.chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:8px 0}
-
-.pd{display:grid;grid-template-columns:1fr 1fr}
-.pd img{width:100%;height:100%;object-fit:cover;min-height:360px}
-.pd .inner{display:flex;flex-direction:column}
-.pd .price{font-size:26px;font-weight:700;margin:8px 0 2px}
-.sizes{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 18px}
-.sizes button{min-width:52px;padding:9px 12px;border:1px solid var(--line);background:var(--surface);border-radius:4px;font-weight:500}
-.sizes button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
-.pd .desc{color:var(--muted);font-size:15px}
-.pd .actions{margin-top:auto;display:flex;gap:8px;padding-top:16px}
-
-.pay-methods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 18px}
-.pay-methods label{border:1px solid var(--line);border-radius:4px;padding:12px 8px;text-align:center;font-weight:500;font-size:14px;background:var(--surface);cursor:pointer}
-.pay-methods input{position:absolute;opacity:0}
-.pay-methods label:has(input:checked){border:2px solid var(--green);color:var(--green)}
-.pay-methods label:has(input:focus-visible){outline:3px solid var(--thread)}
-.box{background:var(--surface);border:1px solid var(--line);padding:16px;margin:12px 0}
-.point-use{display:flex;gap:8px}
-.point-use input{flex:1}
-.done-icon{width:64px;height:64px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:32px;margin-bottom:14px}
-.history{list-style:none;padding:0;margin:0;font-size:14px}
-.history li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-.plus{color:var(--green);font-weight:700}.minus{color:var(--red);font-weight:700}
-.progress{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:8px 0 4px}
-.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--red))}
-
-.toast:empty{visibility:hidden}
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);background:var(--ink);color:var(--paper);padding:12px 20px;border-radius:4px;z-index:90;transition:transform .3s;font-weight:500;max-width:90vw}
-.toast.on{transform:translate(-50%,0)}
-
-@media (max-width:960px){
-  .grid{grid-template-columns:repeat(2,1fr)}
-  .tiers{grid-template-columns:repeat(2,1fr)}
-  .tier:nth-child(2){border-right:0}
-  .tier:nth-child(-n+2){border-bottom:2px solid var(--ink)}
-  .menu{display:none}
-  .split{grid-template-columns:1fr}
-  .who{display:none}
-}
-@media (max-width:640px){
-  .split .txt{max-width:60%;padding:32px 24px}
-  .hero{aspect-ratio:auto;height:78vh}
-  .slide img{object-position:72% center}
-  .slide .copy{justify-content:flex-start;padding-top:40px}
-  .slide .copy::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5),transparent 60%);z-index:-1}
-  .slide.dark-text .copy{color:#fff}
-  .slide.dark-text .btn{background:#fff;color:var(--ink)}
-  .pd{grid-template-columns:1fr}.pd img{min-height:0;aspect-ratio:4/4}
-  .perks{grid-template-columns:1fr}
-  .tiers{grid-template-columns:1fr}.tier{border-right:0;border-bottom:2px solid var(--ink)}.tier:last-child{border-bottom:0}
-  .logo span{display:none}
-  .grid{gap:22px 14px}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-</style>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
 </head>
 <body>
 
 <div class="ribbon">지금 가입하면 <b>3,000P</b> 바로 적립 · 5만 원 이상 무료배송</div>
 
+<!-- ===== 머리말 · 메뉴 ===== -->
 <header>
   <div class="wrap nav">
     <a class="logo" href="#top" aria-label="레드셀비지 홈"><i></i><span>레드셀비지</span></a>
-    <ul class="menu">
-      <li><a href="#shop" data-jump="jeans">청바지</a></li>
-      <li><a href="#shop" data-jump="hoodie">후드티</a></li>
-      <li><a href="#membership">멤버십</a></li>
-    </ul>
+    <ul class="menu" id="menu"></ul>
     <div class="nav-right">
       <div class="who" id="who"></div>
       <button class="icon-btn" id="accountBtn">로그인</button>
@@ -245,24 +29,24 @@ label.f input,label.f select{display:block;width:100%;margin-top:6px;padding:11p
 </header>
 
 <main id="top">
-  <!-- 히어로 슬라이더 -->
+  <!-- ===== 첫 화면 슬라이드 (사진 4장, 6초마다 교차) ===== -->
   <section class="hero" aria-roledescription="carousel" aria-label="이번 시즌 소개" style="padding:0">
     <div class="slides" id="slides">
       <div class="slide" role="group" aria-roledescription="slide" aria-label="1 / 4">
-        <img src="img/hero1.svg" alt="빨간 배경 앞 빨랫줄에 걸린 인디고, 로우, 라이트워시 청바지 세 벌">
-        <div class="copy"><h2>빨간 실 한 줄이 다른 청바지</h2><p>밑단 안쪽 셀비지 라인까지 신경 쓴 14oz 데님. 입을수록 내 몸에 맞게 색이 빠집니다.</p><button class="btn" data-jump="jeans">청바지 보기</button></div>
+        <img src="img/hero1.svg" alt="빨간 배경 앞 빨랫줄에 걸린 인디고, 블랙, 라이트워시 청바지">
+        <div class="copy"><span class="kick">DENIM</span><h2>빨간 실 한 줄이 다른 청바지</h2><p>밑단 안쪽 셀비지 라인까지 신경 쓴 14oz 데님. 입을수록 내 몸에 맞게 색이 빠집니다.</p><button class="btn" data-jump="jeans">청바지 보기</button></div>
       </div>
       <div class="slide" role="group" aria-roledescription="slide" aria-label="2 / 4">
         <img src="img/hero2.svg" alt="초록 배경 위 브릭 레드 후드티와 오트밀 후드티">
-        <div class="copy"><h2>무겁고 따뜻한 헤비 후드</h2><p>420g 기모 원단, 늘어나지 않는 2중 립 소매. 겨울 내내 꺼내 입게 됩니다.</p><button class="btn" data-jump="hoodie">후드티 보기</button></div>
+        <div class="copy"><span class="kick">HOODIE</span><h2>무겁고 따뜻한 헤비 후드</h2><p>420g 기모 원단, 늘어나지 않는 2중 립 소매. 강의실에서도 동아리방에서도 매일 입게 됩니다.</p><button class="btn" data-jump="hoodie">후드티 보기</button></div>
       </div>
       <div class="slide dark-text" role="group" aria-roledescription="slide" aria-label="3 / 4">
         <img src="img/hero3.svg" alt="차곡차곡 접어 쌓은 청바지와 빨강, 초록 후드티">
-        <div class="copy"><h2>쌓아두고 매일 입는 옷</h2><p>청바지 한 벌, 후드 한 벌이면 일주일이 됩니다. 함께 사면 포인트도 함께 쌓여요.</p><button class="btn" data-jump="all">전체 상품 보기</button></div>
+        <div class="copy"><span class="kick">NEW · 셔츠 & 아우터</span><h2>청바지와 짝이 되는 옷</h2><p>플란넬 셔츠와 데님 재킷이 새로 들어왔어요. 함께 사면 포인트도 함께 쌓입니다.</p><button class="btn" data-jump="all">전체 상품 보기</button></div>
       </div>
       <div class="slide" role="group" aria-roledescription="slide" aria-label="4 / 4">
         <img src="img/hero4.svg" alt="빨간 사각형 위에 놓인 초록 후드티와 인디고 청바지">
-        <div class="copy"><h2>입을수록 등급이 오릅니다</h2><p>구매 금액에 따라 그린부터 레드까지. 레드 회원은 결제 금액의 7%를 돌려받아요.</p><button class="btn" data-jump="membership">멤버십 혜택 보기</button></div>
+        <div class="copy"><span class="kick">MEMBERSHIP</span><h2>입을수록 등급이 오릅니다</h2><p>구매 금액에 따라 그린부터 레드까지 네 단계. 레드 회원은 결제 금액의 7%를 돌려받아요.</p><button class="btn" data-jump="membership">멤버십 혜택 보기</button></div>
       </div>
     </div>
     <div class="hero-ctrl"><div class="wrap">
@@ -272,34 +56,50 @@ label.f input,label.f select{display:block;width:100%;margin-top:6px;padding:11p
     </div></div>
   </section>
 
-  <!-- 상품 목록 -->
+  <!-- ===== 분류별 쇼핑 ===== -->
+  <section style="padding-bottom:0">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>분류별 쇼핑</h2><p>청바지 하나에 맞춰 입는 네 가지 옷.</p></div></div>
+      <div class="cats" id="cats"></div>
+    </div>
+  </section>
+
+  <!-- ===== 상품 목록 · 검색 · 분류 필터 ===== -->
   <section id="shop">
     <div class="wrap">
       <div class="sec-head">
         <div><h2>이번 시즌 상품</h2><p>모든 상품은 결제 금액의 1~7%가 포인트로 적립됩니다.</p></div>
-        <div class="filters" id="filters">
-          <button data-cat="all" aria-pressed="true">전체</button>
-          <button data-cat="jeans" aria-pressed="false">청바지</button>
-          <button data-cat="hoodie" aria-pressed="false">후드티</button>
-        </div>
       </div>
+      <div class="tools">
+        <div class="filters" id="filters"></div>
+        <form class="search" id="searchForm" role="search">
+          <input type="search" id="q" placeholder="상품 이름·색상 검색" aria-label="상품 검색">
+          <select id="sort" aria-label="정렬">
+            <option value="rec">추천순</option>
+            <option value="low">낮은 가격순</option>
+            <option value="high">높은 가격순</option>
+            <option value="new">신상품순</option>
+          </select>
+        </form>
+      </div>
+      <p class="result" id="result"></p>
       <div class="grid" id="grid"></div>
     </div>
   </section>
 
-  <!-- 카테고리 분할 -->
-  <section class="split" aria-label="카테고리">
+  <!-- ===== 카테고리 분할 ===== -->
+  <section class="split" aria-label="대표 카테고리">
     <a href="#shop" data-jump="jeans" style="background:var(--red)">
       <img src="img/hero1.svg" alt="" aria-hidden="true">
-      <div class="txt"><h3>청바지</h3><p>스트레이트, 와이드, 슬림, 테이퍼드. 핏 네 가지.</p><u>청바지 4종 보기</u></div>
+      <div class="txt"><h3>청바지</h3><p>스트레이트, 와이드, 슬림, 테이퍼드. 핏 네 가지.</p><u>청바지 보기</u></div>
     </a>
     <a href="#shop" data-jump="hoodie" style="background:var(--green)">
       <img src="img/hero2.svg" alt="" aria-hidden="true">
-      <div class="txt"><h3>후드티</h3><p>헤비 후드부터 집업까지. 컬러 네 가지.</p><u>후드티 4종 보기</u></div>
+      <div class="txt"><h3>후드티</h3><p>헤비 후드부터 집업까지. 컬러 네 가지.</p><u>후드티 보기</u></div>
     </a>
   </section>
 
-  <!-- 멤버십 -->
+  <!-- ===== 멤버십 ===== -->
   <section id="membership">
     <div class="wrap">
       <div class="sec-head"><div><h2>등급별 포인트 적립</h2><p>누적 구매 금액에 따라 등급이 자동으로 올라갑니다.</p></div></div>
@@ -313,29 +113,34 @@ label.f input,label.f select{display:block;width:100%;margin-top:6px;padding:11p
   </section>
 </main>
 
+<!-- ===== 가게 정보 ===== -->
 <footer>
   <div class="wrap">
-    <div><a class="logo" href="#top"><i></i><span>레드셀비지</span></a><p style="margin-top:14px">청바지와 후드티를 만드는 작은 옷가게</p></div>
-    <div><p>고객센터 1588-0000 (평일 10:00–17:00)</p><p>상호 레드셀비지 · 대표 홍길동 · 사업자등록번호 000-00-00000</p><p>© 2026 레드셀비지</p></div>
+    <div><a class="logo" href="#top"><i></i><span>레드셀비지</span></a><p style="margin-top:14px">대학생을 위한 데님 & 캐주얼 의류 쇼핑몰</p></div>
+    <div>
+      <p>고객센터 1588-0000 (평일 10:00–17:00)</p>
+      <p>상호 레드셀비지 · 대표 양준서 · 사업자등록번호 000-00-00000</p>
+      <p>「경영데이터베이스및실습」 수업 프로젝트 · 체험 결제만 가능하며 실제 결제는 이루어지지 않습니다.</p>
+      <p>© 2026 레드셀비지</p>
+    </div>
   </div>
 </footer>
 
-<!-- 공통 배경 -->
 <div class="scrim" id="scrim"></div>
 
-<!-- 장바구니 -->
+<!-- ===== 장바구니 ===== -->
 <aside class="drawer" id="cart" aria-label="장바구니" aria-hidden="true">
   <div class="d-head"><h2>장바구니</h2><button class="x" data-close aria-label="닫기">×</button></div>
   <div class="d-body" id="cartBody"></div>
   <div class="d-foot" id="cartFoot"></div>
 </aside>
 
-<!-- 상품 상세 -->
+<!-- ===== 상품 상세 ===== -->
 <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="pdName">
   <div class="panel wide"><button class="x" data-close aria-label="닫기">×</button><div class="pd" id="pdBody"></div></div>
 </div>
 
-<!-- 로그인 / 회원가입 -->
+<!-- ===== 로그인 / 회원가입 ===== -->
 <div class="modal" id="authModal" role="dialog" aria-modal="true" aria-label="로그인 또는 회원가입">
   <div class="panel"><button class="x" data-close aria-label="닫기">×</button>
     <div class="inner">
@@ -365,354 +170,16 @@ label.f input,label.f select{display:block;width:100%;margin-top:6px;padding:11p
   </div>
 </div>
 
-<!-- 마이페이지 -->
+<!-- ===== 마이페이지 ===== -->
 <div class="modal" id="myModal" role="dialog" aria-modal="true" aria-label="마이페이지">
   <div class="panel green-top"><button class="x" data-close aria-label="닫기">×</button><div class="inner" id="myBody"></div></div>
 </div>
 
-<!-- 결제 -->
-<div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-label="주문 및 결제">
+<!-- ===== 체험 결제 ===== -->
+<div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-label="주문 및 체험 결제">
   <div class="panel"><button class="x" data-close aria-label="닫기">×</button><div class="inner" id="checkoutBody"></div></div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script>
-(() => {
-/* ================= 데이터 ================= */
-const PRODUCTS = [
-  {id:'j1',cat:'jeans', name:'셀비지 스트레이트 진', color:'인디고', price:89000, img:'img/jeans-indigo.svg', tag:'베스트',
-   desc:'14oz 일본산 셀비지 데님. 허리부터 발목까지 곧게 떨어지는 기본 스트레이트 핏입니다.', sizes:['28','30','32','34','36']},
-  {id:'j2',cat:'jeans', name:'와이드 데님 팬츠', color:'라이트워시', price:79000, img:'img/jeans-light.svg',
-   desc:'밑위가 넉넉하고 통이 넓은 와이드 핏. 스톤워시로 처음부터 부드럽게 입을 수 있어요.', sizes:['26','28','30','32','34']},
-  {id:'j3',cat:'jeans', name:'블랙 슬림 진', color:'블랙', price:75000, img:'img/jeans-black.svg',
-   desc:'스판이 2% 섞인 슬림 핏. 물이 잘 빠지지 않는 블랙 데님입니다.', sizes:['28','30','32','34']},
-  {id:'j4',cat:'jeans', name:'레드라인 테이퍼드 진', color:'로우 데님', price:99000, img:'img/jeans-raw.svg', tag:'신상품',
-   desc:'워싱을 하지 않은 로우 데님. 입을수록 생기는 주름과 색 빠짐을 즐기는 테이퍼드 핏입니다.', sizes:['28','30','32','34','36']},
-  {id:'h1',cat:'hoodie',name:'헤비 기모 후드', color:'포레스트 그린', price:69000, img:'img/hoodie-green.svg', tag:'베스트',
-   desc:'420g 기모 원단과 2중 립 소매. 세탁해도 형태가 잘 유지됩니다.', sizes:['S','M','L','XL']},
-  {id:'h2',cat:'hoodie',name:'헤비 기모 후드', color:'브릭 레드', price:69000, img:'img/hoodie-red.svg',
-   desc:'포레스트 그린과 같은 원단, 다른 색. 청바지와 가장 잘 어울리는 레드입니다.', sizes:['S','M','L','XL']},
-  {id:'h3',cat:'hoodie',name:'후드 집업', color:'오트밀', price:79000, img:'img/hoodie-oat.svg', tag:'신상품',
-   desc:'금속 투웨이 지퍼와 레드 스트링. 셔츠 위에 걸치기 좋은 집업입니다.', sizes:['S','M','L','XL']},
-  {id:'h4',cat:'hoodie',name:'오버핏 후드', color:'차콜', price:65000, img:'img/hoodie-charcoal.svg',
-   desc:'어깨선이 내려간 오버핏. 한 사이즈 작게 골라도 넉넉합니다.', sizes:['M','L','XL']},
-];
-const TIERS = [
-  {key:'green', name:'그린',  min:0,       rate:.01, color:'#1E5B45', perks:['가입 즉시 3,000P','결제 금액 1% 적립']},
-  {key:'silver',name:'실버',  min:200000,  rate:.03, color:'#7C8580', perks:['결제 금액 3% 적립','생일 쿠폰 5,000P']},
-  {key:'gold',  name:'골드',  min:500000,  rate:.05, color:'#B88A1E', perks:['결제 금액 5% 적립','무료 밑단 수선']},
-  {key:'red',   name:'레드',  min:1000000, rate:.07, color:'#B8282E', perks:['결제 금액 7% 적립','신상품 먼저 구매']},
-];
-const SIGNUP_BONUS = 3000, MIN_POINT_USE = 1000, FREE_SHIP = 50000, SHIP_FEE = 3000;
-
-/* ================= 저장소 (브라우저 localStorage) ================= */
-const store = {
-  get(k, d){ try{ const v = localStorage.getItem('rs_'+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
-  set(k, v){ try{ localStorage.setItem('rs_'+k, JSON.stringify(v)); }catch(e){} }
-};
-let users = store.get('users', {});
-let session = store.get('session', null);
-let cart = store.get('cart', []);
-const me = () => session && users[session] ? users[session] : null;
-const saveUsers = () => store.set('users', users);
-const saveCart = () => { store.set('cart', cart); renderCart(); };
-
-/* ================= 유틸 ================= */
-const $ = s => document.querySelector(s);
-const won = n => n.toLocaleString('ko-KR') + '원';
-const pts = n => n.toLocaleString('ko-KR') + 'P';
-const tierOf = spent => [...TIERS].reverse().find(t => spent >= t.min);
-const nextTier = spent => TIERS.find(t => t.min > spent);
-async function hash(s){ // 데모용 해시 (실서비스는 반드시 서버에서 처리)
-  if (crypto?.subtle){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); }
-  return btoa(unescape(encodeURIComponent(s)));
-}
-let toastTimer;
-function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('on'),2600); }
-
-/* ================= 레이어 열기/닫기 ================= */
-let openLayer = null, lastFocus = null;
-function open(el){
-  closeAll(true); lastFocus = document.activeElement; openLayer = el;
-  el.classList.add('on'); el.setAttribute('aria-hidden','false'); $('#scrim').classList.add('on');
-  document.body.style.overflow='hidden';
-  setTimeout(()=>{ const f = el.querySelector('input,button:not(.x),select'); (f||el.querySelector('.x'))?.focus(); }, 50);
-}
-function closeAll(silent){
-  document.querySelectorAll('.modal.on,.drawer.on').forEach(e=>{e.classList.remove('on');e.setAttribute('aria-hidden','true');});
-  $('#scrim').classList.remove('on'); document.body.style.overflow=''; openLayer=null;
-  if(!silent && lastFocus) lastFocus.focus();
-}
-document.addEventListener('click', e => {
-  if (e.target.closest('[data-close]') || e.target.id==='scrim' || e.target.classList.contains('modal')) closeAll();
-});
-document.addEventListener('keydown', e => { if(e.key==='Escape' && openLayer) closeAll(); });
-
-/* ================= 헤더 ================= */
-function renderHeader(){
-  const u = me();
-  $('#accountBtn').textContent = u ? '마이페이지' : '로그인';
-  if (u){
-    const t = tierOf(u.spent);
-    $('#who').innerHTML = `<b>${u.name}</b>님 <span class="tier-chip" style="background:${t.color}">${t.name}</span><br>${pts(u.points)}`;
-  } else $('#who').innerHTML = '';
-  renderTiers();
-}
-$('#accountBtn').onclick = () => me() ? openMy() : openAuth('login');
-
-/* ================= 히어로 슬라이더 ================= */
-const slidesEl = $('#slides'), N = slidesEl.children.length;
-let cur = 0, timer = null;
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-for (let i=0;i<N;i++){ const b=document.createElement('button'); b.setAttribute('aria-label',`${i+1}번 슬라이드`); b.onclick=()=>go(i,true); $('#dots').appendChild(b); }
-function go(i, user){
-  cur = (i+N)%N;
-  slidesEl.style.transform = `translateX(-${cur*100}%)`;
-  [...$('#dots').children].forEach((d,k)=>d.setAttribute('aria-current', k===cur));
-  [...slidesEl.children].forEach((s,k)=>{ s.setAttribute('aria-hidden', k!==cur); s.querySelectorAll('button').forEach(b=>b.tabIndex = k===cur?0:-1); });
-  $('#counter').textContent = `${cur+1} / ${N}`;
-  if (user) start();
-}
-function start(){ clearInterval(timer); if(!reduce) timer = setInterval(()=>go(cur+1), 5000); }
-$('#prev').onclick=()=>go(cur-1,true); $('#next').onclick=()=>go(cur+1,true);
-const hero = document.querySelector('.hero');
-hero.addEventListener('mouseenter',()=>clearInterval(timer)); hero.addEventListener('mouseleave',start);
-hero.addEventListener('focusin',()=>clearInterval(timer));
-let sx=null; hero.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
-hero.addEventListener('touchend',e=>{ if(sx===null)return; const dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>40) go(cur+(dx<0?1:-1),true); sx=null; });
-go(0); start();
-
-/* ================= 상품 목록 ================= */
-let filter = 'all';
-function renderGrid(){
-  const rate = me() ? tierOf(me().spent).rate : TIERS[0].rate;
-  $('#grid').innerHTML = PRODUCTS.filter(p=>filter==='all'||p.cat===filter).map(p=>`
-    <button class="card" data-id="${p.id}" aria-label="${p.name} ${p.color} 상세 보기">
-      <div class="ph"><img src="${p.img}" alt="${p.color} ${p.name}" loading="lazy">${p.tag?`<span class="tag ${p.tag==='신상품'?'g':''}">${p.tag}</span>`:''}</div>
-      <h3>${p.name}</h3><div class="meta">${p.color}</div>
-      <div class="price">${won(p.price)}</div>
-      <div class="pt">${pts(Math.floor(p.price*rate))} 적립${me()?'':' (그린 기준)'}</div>
-    </button>`).join('');
-}
-$('#grid').addEventListener('click', e=>{ const c=e.target.closest('.card'); if(c) openProduct(c.dataset.id); });
-function setFilter(c){
-  filter=c; document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.cat===c)); renderGrid();
-}
-$('#filters').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) setFilter(b.dataset.cat); });
-document.querySelectorAll('[data-jump]').forEach(el=>el.addEventListener('click', e=>{
-  const j = el.dataset.jump; e.preventDefault();
-  if (j==='membership'){ $('#membership').scrollIntoView(); return; }
-  setFilter(j); $('#shop').scrollIntoView();
-}));
-
-/* ================= 상품 상세 ================= */
-function openProduct(id){
-  const p = PRODUCTS.find(x=>x.id===id); let size=null, qty=1;
-  const rate = me()?tierOf(me().spent).rate:TIERS[0].rate;
-  $('#pdBody').innerHTML = `
-    <img src="${p.img}" alt="${p.color} ${p.name}">
-    <div class="inner">
-      <span class="hint">${p.cat==='jeans'?'청바지':'후드티'} · ${p.color}</span>
-      <h2 id="pdName">${p.name}</h2>
-      <div class="price">${won(p.price)}</div>
-      <div class="pt" style="color:var(--green);font-weight:500">구매 시 ${pts(Math.floor(p.price*rate))} 적립</div>
-      <p class="desc">${p.desc}</p>
-      <b style="font-size:14px">사이즈</b>
-      <div class="sizes" id="pdSizes">${p.sizes.map(s=>`<button aria-pressed="false" data-s="${s}">${s}</button>`).join('')}</div>
-      <b style="font-size:14px">수량</b>
-      <div><div class="qty"><button id="qm" aria-label="수량 줄이기">−</button><span id="qv">1</span><button id="qp" aria-label="수량 늘리기">+</button></div></div>
-      <p class="err" id="pdErr"></p>
-      <div class="actions"><button class="btn ghost" id="addCart" style="flex:1">장바구니 담기</button><button class="btn" id="buyNow" style="flex:1">바로 구매</button></div>
-    </div>`;
-  $('#pdSizes').onclick = e=>{ const b=e.target.closest('button'); if(!b)return; size=b.dataset.s; $('#pdErr').textContent='';
-    $('#pdSizes').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', x===b)); };
-  $('#qm').onclick=()=>{ qty=Math.max(1,qty-1); $('#qv').textContent=qty; };
-  $('#qp').onclick=()=>{ qty=Math.min(10,qty+1); $('#qv').textContent=qty; };
-  const add = ()=>{ if(!size){ $('#pdErr').textContent='사이즈를 선택해 주세요.'; return false; }
-    const ex = cart.find(c=>c.id===id&&c.size===size); ex ? ex.qty=Math.min(10,ex.qty+qty) : cart.push({id,size,qty}); saveCart(); return true; };
-  $('#addCart').onclick=()=>{ if(add()){ closeAll(); toast('장바구니에 담았어요.'); } };
-  $('#buyNow').onclick=()=>{ if(add()) startCheckout(); };
-  open($('#productModal'));
-}
-
-/* ================= 장바구니 ================= */
-const subtotal = () => cart.reduce((s,c)=>s+PRODUCTS.find(p=>p.id===c.id).price*c.qty,0);
-const shipOf = sub => sub===0||sub>=FREE_SHIP ? 0 : SHIP_FEE;
-function renderCart(){
-  const n = cart.reduce((s,c)=>s+c.qty,0);
-  $('#cartCount').hidden = !n; $('#cartCount').textContent = n;
-  if(!cart.length){
-    $('#cartBody').innerHTML = `<div class="empty"><p>장바구니가 비어 있어요.</p><button class="btn green" data-close data-goshop>상품 보러 가기</button></div>`;
-    $('#cartFoot').innerHTML=''; return;
-  }
-  $('#cartBody').innerHTML = cart.map((c,i)=>{ const p=PRODUCTS.find(x=>x.id===c.id); return `
-    <div class="line-item"><img src="${p.img}" alt="">
-      <div><h4>${p.name}</h4><div class="opt">${p.color} / ${c.size}</div>
-        <div class="qty"><button data-q="-1" data-i="${i}" aria-label="수량 줄이기">−</button><span>${c.qty}</span><button data-q="1" data-i="${i}" aria-label="수량 늘리기">+</button></div></div>
-      <div style="text-align:right"><b>${won(p.price*c.qty)}</b><br><button class="rm" data-rm="${i}">삭제</button></div>
-    </div>`; }).join('');
-  const sub=subtotal(), ship=shipOf(sub);
-  $('#cartFoot').innerHTML = `
-    <div class="sum-row"><span>상품 금액</span><span>${won(sub)}</span></div>
-    <div class="sum-row"><span>배송비</span><span>${ship?won(ship):'무료'}</span></div>
-    ${ship?`<p class="hint" style="margin:2px 0">${won(FREE_SHIP-sub)} 더 담으면 무료배송</p>`:''}
-    <div class="sum-row total"><span>합계</span><span>${won(sub+ship)}</span></div>
-    <button class="btn block" id="toCheckout" style="margin-top:14px">주문하기</button>`;
-  $('#toCheckout').onclick = startCheckout;
-}
-$('#cartBody').addEventListener('click', e=>{
-  const q=e.target.closest('[data-q]'), r=e.target.closest('[data-rm]');
-  if(q){ const c=cart[q.dataset.i]; c.qty=Math.min(10,Math.max(1,c.qty+ +q.dataset.q)); saveCart(); }
-  if(r){ cart.splice(r.dataset.rm,1); saveCart(); }
-  if(e.target.closest('[data-goshop]')) setTimeout(()=>$('#shop').scrollIntoView(),50);
-});
-$('#cartBtn').onclick = ()=>{ renderCart(); open($('#cart')); };
-
-/* ================= 회원가입 / 로그인 ================= */
-let afterLogin = null;
-function openAuth(tab){ switchTab(tab); open($('#authModal')); }
-function switchTab(tab){
-  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected', b.dataset.tab===tab));
-  $('#loginForm').hidden = tab!=='login'; $('#signupForm').hidden = tab!=='signup';
-  $('#loginErr').textContent=''; $('#signupErr').textContent='';
-}
-document.querySelector('.tabs').addEventListener('click', e=>{ const b=e.target.closest('[data-tab]'); if(b) switchTab(b.dataset.tab); });
-
-$('#signupForm').onsubmit = async e=>{
-  e.preventDefault(); const f=e.target, err=$('#signupErr');
-  const name=f.name.value.trim(), email=f.email.value.trim().toLowerCase(), phone=f.phone.value.trim();
-  if(!name) return err.textContent='이름을 입력해 주세요.';
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return err.textContent='이메일 형식을 확인해 주세요.';
-  if(users[email]) return err.textContent='이미 가입된 이메일이에요. 로그인 탭을 이용해 주세요.';
-  if(f.pw.value.length<8) return err.textContent='비밀번호는 8자 이상이어야 해요.';
-  if(f.pw.value!==f.pw2.value) return err.textContent='비밀번호 확인이 일치하지 않아요.';
-  if(!/^01[0-9]-?\d{3,4}-?\d{4}$/.test(phone)) return err.textContent='휴대폰 번호를 확인해 주세요.';
-  if(!f.agree.checked) return err.textContent='필수 약관에 동의해 주세요.';
-  users[email] = { name, email, phone, pw: await hash(f.pw.value), mkt:f.mkt.checked, points:SIGNUP_BONUS, spent:0,
-    history:[{date:new Date().toLocaleDateString('ko-KR'), text:'회원가입 축하 포인트', amt:SIGNUP_BONUS}], orders:[] };
-  saveUsers(); session=email; store.set('session',session); f.reset();
-  closeAll(true); renderAll(); toast(`${name}님, 가입을 환영해요! ${pts(SIGNUP_BONUS)}가 적립됐어요.`);
-  if(afterLogin){ const fn=afterLogin; afterLogin=null; fn(); }
-};
-$('#loginForm').onsubmit = async e=>{
-  e.preventDefault(); const f=e.target, email=f.email.value.trim().toLowerCase(), u=users[email];
-  if(!u || u.pw !== await hash(f.pw.value)) return $('#loginErr').textContent='이메일 또는 비밀번호가 맞지 않아요.';
-  session=email; store.set('session',session); f.reset(); closeAll(true); renderAll(); toast(`${u.name}님, 다시 오셨네요.`);
-  if(afterLogin){ const fn=afterLogin; afterLogin=null; fn(); }
-};
-
-/* ================= 마이페이지 ================= */
-function openMy(){
-  const u=me(), t=tierOf(u.spent), nt=nextTier(u.spent);
-  const pct = nt ? Math.round((u.spent-t.min)/(nt.min-t.min)*100) : 100;
-  $('#myBody').innerHTML = `
-    <h2>${u.name}님</h2>
-    <p style="margin:0"><span class="tier-chip" style="background:${t.color}">${t.name}</span> 결제 금액의 ${Math.round(t.rate*100)}% 적립</p>
-    <div class="box">
-      <div class="sum-row"><span>보유 포인트</span><b>${pts(u.points)}</b></div>
-      <div class="sum-row"><span>누적 구매 금액</span><span>${won(u.spent)}</span></div>
-      <div class="progress" aria-hidden="true"><i style="width:${pct}%"></i></div>
-      <p class="hint" style="margin:0">${nt?`${won(nt.min-u.spent)} 더 구매하면 ${nt.name} 등급 (${Math.round(nt.rate*100)}% 적립)`:'최고 등급이에요. 감사합니다!'}</p>
-    </div>
-    <b>포인트 내역</b>
-    <ul class="history">${u.history.slice().reverse().map(h=>`<li><span>${h.date} ${h.text}</span><span class="${h.amt>0?'plus':'minus'}">${h.amt>0?'+':''}${pts(h.amt)}</span></li>`).join('')}</ul>
-    <b style="display:block;margin-top:18px">주문 내역</b>
-    ${u.orders.length?`<ul class="history">${u.orders.slice().reverse().map(o=>`<li><span>${o.date} ${o.no}<br><span class="hint">${o.summary}</span></span><span>${won(o.paid)}</span></li>`).join('')}</ul>`:'<p class="hint">아직 주문이 없어요.</p>'}
-    <button class="btn ghost block" id="logout" style="margin-top:20px">로그아웃</button>`;
-  $('#logout').onclick=()=>{ session=null; store.set('session',null); closeAll(); renderAll(); toast('로그아웃했어요.'); };
-  open($('#myModal'));
-}
-
-/* ================= 주문 / 결제 ================= */
-function startCheckout(){
-  if(!cart.length) return;
-  if(!me()){ afterLogin = startCheckout; openAuth('login'); toast('주문하려면 로그인해 주세요.'); return; }
-  const u=me(), t=tierOf(u.spent), sub=subtotal(), ship=shipOf(sub);
-  $('#checkoutBody').innerHTML = `
-    <h2>주문/결제</h2>
-    <div class="box">${cart.map(c=>{const p=PRODUCTS.find(x=>x.id===c.id);return `<div class="sum-row"><span>${p.name} (${p.color}/${c.size}) × ${c.qty}</span><span>${won(p.price*c.qty)}</span></div>`}).join('')}</div>
-    <label class="f">받는 분<input id="coName" value="${u.name}" autocomplete="name"></label>
-    <label class="f">연락처<input id="coPhone" value="${u.phone}" autocomplete="tel"></label>
-    <label class="f">배송 주소<input id="coAddr" placeholder="도로명 주소와 상세 주소" autocomplete="street-address"></label>
-    <b style="font-size:14px">포인트 사용</b> <span class="hint">보유 ${pts(u.points)} · ${pts(MIN_POINT_USE)}부터 사용 가능</span>
-    <div class="point-use" style="margin:6px 0 16px"><input id="coPoint" type="number" min="0" step="100" value="0" inputmode="numeric" style="padding:11px 12px;border:1px solid var(--line);border-radius:4px;background:var(--surface)"><button class="btn ghost" id="useAll" type="button">전액 사용</button></div>
-    <b style="font-size:14px">결제 수단</b>
-    <div class="pay-methods">
-      <label><input type="radio" name="pay" value="신용카드" checked>신용카드</label>
-      <label><input type="radio" name="pay" value="계좌이체">계좌이체</label>
-      <label><input type="radio" name="pay" value="간편결제">간편결제</label>
-    </div>
-    <div class="box" id="coSum"></div>
-    <p class="err" id="coErr"></p>
-    <button class="btn block" id="payBtn"></button>
-    <p class="hint" style="text-align:center;margin-top:10px">데모 결제입니다. 실제 금액이 청구되지 않아요.</p>`;
-  const maxUse = Math.min(u.points, sub+ship);
-  const calc = ()=>{
-    let use = Math.floor((+$('#coPoint').value||0)/100)*100;
-    use = Math.max(0, Math.min(use, maxUse));
-    const valid = use===0 || use>=MIN_POINT_USE;
-    const paid = sub+ship-(valid?use:0), earn = Math.floor(paid*t.rate);
-    $('#coSum').innerHTML = `
-      <div class="sum-row"><span>상품 금액</span><span>${won(sub)}</span></div>
-      <div class="sum-row"><span>배송비</span><span>${ship?won(ship):'무료'}</span></div>
-      <div class="sum-row"><span>포인트 사용</span><span class="minus">−${won(valid?use:0)}</span></div>
-      <div class="sum-row total"><span>결제 금액</span><span>${won(paid)}</span></div>
-      <div class="sum-row" style="color:var(--green)"><span>${t.name} 등급 적립 (${Math.round(t.rate*100)}%)</span><b>+${pts(earn)}</b></div>`;
-    $('#coErr').textContent = valid ? '' : `포인트는 ${pts(MIN_POINT_USE)}부터 사용할 수 있어요.`;
-    $('#payBtn').textContent = `${won(paid)} 결제하기`;
-    return {use: valid?use:0, paid, earn, valid};
-  };
-  $('#coPoint').oninput = calc;
-  $('#useAll').onclick = ()=>{ $('#coPoint').value = Math.floor(maxUse/100)*100; calc(); };
-  calc();
-  $('#payBtn').onclick = ()=>{
-    const r = calc(); if(!r.valid) return;
-    if(!$('#coName').value.trim()||!$('#coPhone').value.trim()||!$('#coAddr').value.trim()) return $('#coErr').textContent='받는 분, 연락처, 배송 주소를 모두 입력해 주세요.';
-    const btn=$('#payBtn'); btn.disabled=true; btn.textContent='결제를 진행하고 있어요…';
-    setTimeout(()=>finishOrder(r, document.querySelector('[name=pay]:checked').value), 1200);
-  };
-  open($('#checkoutModal'));
-}
-function finishOrder(r, method){
-  const u=me(), before=tierOf(u.spent), date=new Date().toLocaleDateString('ko-KR');
-  const no = 'RS' + Date.now().toString().slice(-8);
-  const summary = cart.map(c=>{const p=PRODUCTS.find(x=>x.id===c.id);return `${p.name}(${p.color}) ${c.qty}개`}).join(', ');
-  if(r.use){ u.points -= r.use; u.history.push({date, text:`주문 ${no} 포인트 사용`, amt:-r.use}); }
-  u.points += r.earn; u.history.push({date, text:`주문 ${no} 구매 적립`, amt:r.earn});
-  u.spent += r.paid; u.orders.push({no, date, summary, paid:r.paid, method});
-  const after = tierOf(u.spent);
-  saveUsers(); cart=[]; saveCart(); renderAll();
-  $('#checkoutBody').innerHTML = `
-    <div class="done-icon" aria-hidden="true">✓</div>
-    <h2>주문이 완료됐어요</h2>
-    <p>주문번호 <b>${no}</b> · ${method}</p>
-    <div class="box">
-      <div class="sum-row"><span>결제 금액</span><b>${won(r.paid)}</b></div>
-      <div class="sum-row" style="color:var(--green)"><span>적립 포인트</span><b>+${pts(r.earn)}</b></div>
-      <div class="sum-row"><span>현재 보유 포인트</span><span>${pts(u.points)}</span></div>
-    </div>
-    ${after.key!==before.key?`<p style="background:var(--thread);color:#1A1D1B;padding:12px 14px;font-weight:700">축하해요! ${after.name} 등급이 됐어요. 다음 주문부터 ${Math.round(after.rate*100)}% 적립돼요.</p>`:''}
-    <p class="hint">상품은 2~3일 안에 출고됩니다.</p>
-    <button class="btn green block" data-close>쇼핑 계속하기</button>`;
-}
-
-/* ================= 멤버십 표 ================= */
-function renderTiers(){
-  const u=me(), mine = u ? tierOf(u.spent).key : null;
-  $('#tiers').innerHTML = TIERS.map(t=>`
-    <div class="tier ${t.key===mine?'mine':''}">
-      <div class="bar" style="background:${t.color}"></div>
-      <h3 style="color:${t.color}">${t.name}</h3>
-      <div class="hint">${t.min?`누적 ${won(t.min)} 이상`:'가입 즉시'}</div>
-      <div class="rate">${Math.round(t.rate*100)}<small>% 적립</small></div>
-      <ul>${t.perks.map(p=>`<li>${p}</li>`).join('')}</ul>
-    </div>`).join('');
-}
-
-function renderAll(){ renderHeader(); renderGrid(); renderCart(); }
-renderAll();
-})();
-</script>
 </body>
 </html>
