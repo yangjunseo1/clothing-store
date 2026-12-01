@@ -5,8 +5,8 @@
    ② Publishable key  : sb_publishable_ 로 시작하는 공개 키
    ※ Secret key(sb_secret_...)는 절대 넣지 않습니다.
    ===================================================================== */
-const SUPABASE_URL = "https://abcdefgh.supabase.co";
-const SUPABASE_KEY = "sb_publishable_AbCd1234...";
+const SUPABASE_URL = "https://poxfsszdjqavvlfbbdlo.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_Ij_ISbBnCdti7daB2tfXMg_aqexzvlZ";
 
 // 연결 변수 이름은 db
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
